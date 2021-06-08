@@ -1,4 +1,4 @@
 Welcome to the TSGL wiki!
 check 123
 
-go to [faq]
+file:///home/sth5/test/TSGL/docs/html/annotated.html
