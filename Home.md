@@ -1,6 +1,1 @@
-Welcome to the TSGL wiki!
-check 123
-
-
-
-[TSGL API](https://samuelth47.github.io/TSGL/)
+(https://github.com/samuelth47/TSGL/blob/master/TSGL.wiki/Home.md)
