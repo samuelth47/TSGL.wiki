@@ -1,1 +1,1 @@
-(https://github.com/samuelth47/TSGL/blob/master/TSGL.wiki/Home.md)
+[page](https://samuelth47.github.io/TSGL/)
