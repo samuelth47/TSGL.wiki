@@ -10,3 +10,5 @@
 ## Tutorials 2.0
 
 * [Using Shapes](https://github.com/samuelth47/TSGL/wiki/Using-Shapes)
+* [Using Text and Images](https://github.com/samuelth47/TSGL/wiki/Using-Text-and-Images)
+* [Editing Animation Loops](https://github.com/samuelth47/TSGL/wiki/Editing-Animation-Loops)
