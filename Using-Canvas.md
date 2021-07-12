@@ -76,12 +76,10 @@ int main() {
 
 We will examine the ```Line``` and ```Ellipse``` classes in the [[Using Shapes]] tutorial. For now, just know that ```Line()``` creates a Line, ```Ellipse()``` creates an ellipse, and ```add()``` draws any Drawable object to the Canvas.
 
-Our code is now complete! Compile the code, and then once it has compiled correctly, run it. A window should pop up with "Hello" written on it. To close the window, press the ESC key or click the 'x' in one of the corners.
+Our code is now complete! Compile the code using ```make```, and then once it has compiled correctly, run it using ```./tutorial2```. A window should pop up with "Hello" written on it. To close the window, press the ESC key or click the 'x' in one of the corners.
 
 Please note that the ```c.start()``` and ```c.wait()``` methods *MUST* be used at least once when working with the Canvas class. Bad things will happen if you do not have these methods and decide to draw something on a Canvas.
 
-There are also special types of Canvases for different situations. CartesianCanvas also draws lines and circles, but using methods like ```can.drawLine()``` and ```can.drawCircle()```, rather than the object oriented approach, and on a Cartesian coordinate system instead. RasterCanvas and CartesianRasterCanvas are used like their non-Raster equivalents, but they render each object once and then it cannot be removed with ```can.remove()```. RasterCanvas is particularly useful for drawing points. See the Mandelbrot example for a use of the RasterCanvas.
-
-You've just made your first TSGL project, congratulations!
+There are also special types of Canvases for different situations. CartesianCanvas also draws lines and circles, but using methods like ```c.drawLine()``` and ```c.drawCircle()```, rather than the object oriented approach, and on a Cartesian coordinate system instead. RasterCanvas and CartesianRasterCanvas are used like their non-Raster equivalents, but they render each object once and then it cannot be removed with ```c.remove()```. RasterCanvas is particularly useful for drawing points. See the Mandelbrot example for a use of the RasterCanvas.
 
 Next up, in [[Using Shapes]], we take a look at how to draw shapes onto a Canvas.
