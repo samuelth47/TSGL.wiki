@@ -36,7 +36,7 @@ The ```Circle()``` constructor takes these parameters:
 * The roll of the circle in 3D space (```0```).
 * The color of the circle (```RED```). (Optional parameter: ColorFloat()).
 
-See the [[3DTutorial]] for using the 3D space elements.
+See the [[Using 3D Aspects]] for using the 3D space elements.
 
 The ```Circle()``` constructor lets you specify the optional color argument like so:
 
