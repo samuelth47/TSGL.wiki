@@ -4,11 +4,9 @@ So, you've downloaded and installed TSGL. Congrats! Now what? Well, there's a *l
 
 The Canvas is used for creating dynamic visualizations and the Background of a Canvas is used for creating static visualizations.
 
-***Linux/Mac users***: Start off by creating a folder and name it "Tutorial2". Create a file inside of Tutorial1 and name it "hello.cpp". Then, navigate to the TSGL-master folder and into the genericMakefile folder. Copy the Makefile into Tutorial1 and change the "TARGET" line so that "program" is now "hello".
+***Linux/Mac/WSL/Cygwin users***: Start off by creating a folder and name it "Tutorial2". Create a file inside of Tutorial2 and name it "hello.cpp". Then, navigate to the cloned TSGL folder and into the genericMakefile folder. Copy the Makefile into Tutorial1 and change the "TARGET" line so that "program" is now "hello".
 
-***Windows users***: Create a new Solution folder and call it "Tutorial2". Then, add a Visual Studio project to that folder and call it "Canvas". Then, go to the Property Manager section and right click on the Canvas project. Click "Add existing Property sheet", and navigate to the TSGL-master folder. Select "testProperties" and then go back to the Solution Explorer. Open up Tutorial1 and right click on Canvas. Add a .cpp file and name it "canvas.cpp".
-
-***All platforms:*** Follow the steps in the [[Building Programs]] page on how to compile and run the program (Linux/Mac users, this is a single-file program).
+***All platforms:*** Follow the steps in the [[Building Programs]] page on how to compile and run the program (This is a single-file program).
 
 Now, we'll be writing in C++, so let's place our #include and using directives:
 
