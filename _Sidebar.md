@@ -9,7 +9,7 @@
 
 ## Tutorials 2.0
 
-* [Using Background](https://github.com/samuelth47/TSGL/wiki/Using-Backround)
+* [Using Background](https://github.com/samuelth47/TSGL/wiki/Using-Background)
 * [Using Canvas](https://github.com/samuelth47/TSGL/wiki/Using-Canvas)
 * [Using Shapes](https://github.com/samuelth47/TSGL/wiki/Using-Shapes)
 * [Using Text and Images](https://github.com/samuelth47/TSGL/wiki/Using-Text-and-Images)
