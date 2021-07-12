@@ -1,12 +1,10 @@
-Quit texting and pay attention to this tutorial!
+# TEXT
 
 Placing text on a Canvas is pretty straight forward. It essentially requires a font file for the rendered text and creating Text objects.
 
-***Linux/Mac users:*** Follow the steps from the previous tutorials. Name the folder "Tutorial3" and the file "text.cpp". Replace "program" in the "TARGET" line of the Makefile with "text".
+***Linux/Mac/WSL/Cygwin users:*** Follow the steps from the previous tutorials. Name the folder "Tutorial4" and the file "text.cpp". Replace "program" in the "TARGET" line of the Makefile with "text".
 
-***Windows users:*** Follow the steps from the previous tutorials. Name the Solution folder "Tutorial3" and the Visual Studio project "Text". After adding the Property sheet, name the .cpp file "text.cpp".
-
-***All three platforms:*** Follow the steps in the [[Building Programs]] page on how to compile and run the program (Linux/Mac users, this is a single-file program).
+***All platforms:*** Follow the steps in the [[Building Programs]] page on how to compile and run the program (This is a single-file program).
 
 Let's start by creating a Canvas object and initializing it:
 
@@ -15,7 +13,7 @@ Let's start by creating a Canvas object and initializing it:
 using namespace tsgl;
 
 int main() {
-  Canvas c(0, 0, 500, 500, "Texture example");
+  Canvas c(0, 0, 500, 500, "Texture example", GRAY);
   c.start();
   c.wait();
 }
@@ -28,70 +26,120 @@ What should we say? What message should we broadcast to the world?
 
 How about "Hello, World!"?
 
-Perfect. Now, let's set our font. For the purposes of this tutorial, we have a font file already inside of our folder, ```FreeMono.ttf```. The font file (along with a plethora of others) is located in the ```freefont``` folder which is in the ```assets``` folder located in the TSGL root directory (where the ```Makefile```) is. You can copy that font file (or another if you so desire) from the ```freefont``` folder into your folder (***Linux/Mac users***) or into your Solution folder in your Visual Studio project (***Windows users***).
+Perfect. Now, let's set our font. For the purposes of this tutorial, we have a font file already inside your /usr/include, `FreeMono.ttf`. The font file (along with a plethora of others) is located in the `freefont` folder which is in the `assets` folder located in the `/usr/include/TSGL/assets/freefont` for Linux/WSL/Cygwin and `/usr/local/include/TSGL/assets/freefont` for macOS. We have created a `FONT` environment variable, so to use it you just call `FONT`.
 
-TSGL is compatible with FreeType fonts, but it can also use other fonts. Make certain that you have that font file (or another one like it) in your project/Solution folder so the Canvas can render the text:
+TSGL is compatible with FreeType fonts, but it can also use other fonts.
+
+## Text on the Background
+~~~{.cpp}
+#include <tsgl.h>
+using namespace tsgl;
+
+int main() {
+    Canvas c(0, 0, 500, 500, "Texture example");
+    Background *bgp = c.getBackground();
+
+    c.start();
+    bgp -> drawText(0, 0, 0, "Hello World!", FONT, 50, 0, 0, 0, BLACK);
+    c.wait();
+}
+
+~~~
+
+## Text on the Canvas
 
 ~~~{.cpp}
 #include <tsgl.h>
 using namespace tsgl;
 
 int main() {
-  Canvas c(0, 0, 500, 500, "Texture example");
-  c.start();
-  Text hello("Hello, World!", 150, 250, 5);
-  c.add( &hello );
-  c.wait();
+    Canvas c(0, 0, 500, 500, "Texture example");
+
+    c.start();
+
+    Text hello(0, 0, 0, L"Hello World!", FONT, 50, 0, 0, 0, BLACK);
+
+    c.add(&hello);
+    c.wait();
 }
 
 ~~~
 
-```Text()``` creates a text item. It takes in these parameters:
+`drawText()` and `Text()` create a text item. They takes in these parameters:
 
-* The text to render (```Hello, World!```).
-* The x-coordinate of the left bound of the text to render (```150```).
-* The y-coordinate of the base of the text to render (```250```).
-* The size of the text (```30```).
-* The color of the text (optional parameter; set to ```BLACK``` by default).
-* The name of the font file. It can also be a directory path that leads to the font file, such as: ```assets/freetype/Name_Of_Font_File.ttf``` (optional parameter; defaults to FreeSans).
+* The x-coordinate of the Text's center location(`0`)
+* The y-coordinate of the Text's center location(`0`)
+* The z-coordinate for the depth of the Text in 3D space(`0`)
+* The path to the font file(`FONT`)
+* The text to render (`Hello, World!`).
+* The size of the text (`50`).
+* The yaw of the Text in 3D space(`0`)
+* The pitch of the Text in 3D space(`0`)
+* The roll of the Text in 3D space(`0`)
+* The color of the text (`BLACK`)
 
-Once you are ready to render the Text object, it can be added to a Canvas the same way a Shape is, using Canvas's ```add()``` method.
 
+Once you are ready to render the Text object, it can be added to a Canvas the same way a Shape is, using Canvas's `add()` method.
 That is essentially how you render text onto a Canvas!
 
-You can also render images onto a Canvas as well. The process is the same for creating an Image object: ```Image()```. It takes in these parameters:
+## Image on a Background
+~~~{.cpp}
+#include <tsgl.h>
+using namespace tsgl;
 
-* The file name of the image (which can also be a directory path to the image file).
-* The x-coordinate of the image's left bound.
-* The y-coordinate of the image's left bound.
-* The width of the image.
-* The height of the image.
-* The alpha value of the image (optional parameter; set to ```1.0f``` by default).
+int main() {
+    Canvas c(0, 0, 500, 500, "Texture example");
+
+    c.start();
+
+    Image img(0, 0, 0, "filename.jpg", 300, 350, 0, 0, 0, 1.0f)
+    c.add(&img)
+
+    c.wait();
+}
+
+~~~
+
+## Image on a Canvas
+
+You can also render images onto a Canvas as well. The process is the same for creating an Image object: `Image()`. 
+
+~~~{.cpp}
+#include <tsgl.h>
+using namespace tsgl;
+
+int main() {
+    Canvas c(0, 0, 500, 500, "Texture example");
+
+    c.start();
+
+    Image img(0, 0, 0, "background.jpg", 300, 350, 0, 0, 0, 1.0f)
+    c.add(&img)
+
+    c.wait();
+}
+
+~~~
+
+Both take in these parameters:
+
+* The x-coordinate of the center of the image(`0`)
+* The y-coordinate of the center of the image(`0`)
+* The z-coordinate of the center of the image(`0`)
+* The file name of the image (if it is in the current directory or else it must be a directory path to the image file).(`background.jpg`)
+* The width of the image(`300`)
+* The height of the image(`350`)
+* The yaw orientation of the image(`0`)
+* The pitch orientation of the image(`0`)
+* The roll orientation of the image(`0`)
+* The alpha value of the image (`1.0f`)
 
 The alpha value determines whether or not the image should be transparent. We will take a closer look at alpha values in the next tutorial, Using Colors.
 
-Let's look at an example where we first draw an image and then draw text on top of it. You can get pictures from the ```pics``` folder located in the ```assets``` folder which is located in the TSGL root directory. TSGL handles ```.jpg```, ```.png```, and ```.bmp``` picture files perfectly fine. Copy over whatever picture file you would like to draw text on (either in your project folder or in your Solution folder depending on what machine you are using) and then pass the full file name into the file name parameter for ```Image()```.
+Let's look at an example where we first draw an image and then draw text on top of it. You can get pictures from the `pics` folder located in the `assets` folder which is located in the clone TSGL directory. TSGL handles `.jpg`, `.png`, and `.bmp` picture files perfectly fine. Copy over whatever picture file you would like to draw text on (either in your project folder) and then pass the full file name into the file name parameter for `Image()`.
 
-For the purposes of this tutorial, we used ```background.jpg```:
+For the purposes of this tutorial, we used `background.jpg`:
 
-~~~{.cpp}
-#include <tsgl.h>
-using namespace tsgl;
-
-int main() {
-  Canvas c(0, 0, 500, 500, "Texture example");
-  c.start();
-  //We will explain what getWindowWidth()
-  //and getWindowHeight() do in the next tutorial
-  Image bkgd("background.jpg", 0, 0, c.getWindowWidth(), c.getWindowHeight());
-  c.setFont("FreeMono.ttf");
-  Text hello("Hello, World!", 150, 250, 30);
-  c.add( &bkgd );
-  c.add( &hello );
-  c.wait();
-}
-
-~~~
 Recompile and run. The image should now appear and the text "Hello, World!" should be drawn on top of it.
 
 In sum, you can set the font using the ```setFont()``` method before rendering the text onto the Canvas. Then, you can create the actual text using ```Text()```.
