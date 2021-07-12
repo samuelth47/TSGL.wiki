@@ -1,6 +1,6 @@
 You don't have to color inside of the lines with this library.
 
-***Linux/Mac/WSL/Cygwin users:*** Follow the steps from the previous tutorials. Name the folder "Tutorial4" and the file "colors.cpp". Replace "program" in the "TARGET" line of the Makefile with "colors".
+***Linux/Mac/WSL/Cygwin users:*** Follow the steps from the previous tutorials. Name the folder "Tutorial5" and the file "colors.cpp". Replace "program" in the "TARGET" line of the Makefile with "colors".
 
 ***All platforms:*** Follow the steps in the [[Building Programs]] page on how to compile and run the program (This is a single-file program).
 
