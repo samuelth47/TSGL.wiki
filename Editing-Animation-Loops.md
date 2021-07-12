@@ -2,11 +2,9 @@ Let's make a loop-da-loop!
 
 Now that you know how to draw simple shapes and use colors, it's time to learn how to make animations!
 
-***Linux/Mac users:*** Follow the steps from the previous tutorials. Name the folder "Tutorial5" and the file "animation.cpp". Replace "program" in the "TARGET" line of the Makefile with "animation".
+***Linux/Mac/WSL/Cygwin users:*** Follow the steps from the previous tutorials. Name the folder "Tutorial6" and the file "animation.cpp". Replace "program" in the "TARGET" line of the Makefile with "animation".
 
-***Windows users:*** Follow the steps from the previous tutorials. Name the Solution folder "Tutorial5" and the Visual Studio project "Animation". After adding the Property sheet, name the .cpp file "animation.cpp".
-
-***All three platforms:*** Follow the steps in the [[Building Programs]] page on how to compile and run the program (Linux/Mac users, this is a single-file program).
+***All platforms:*** Follow the steps in the [[Building Programs]] page on how to compile and run the program (this is a single-file program).
 
 Before we begin, allow us to explain drawing loops.
 
@@ -19,7 +17,7 @@ Let's look at an example:
 ~~~{.cpp}
 while(canvasName.isOpen()) {
    canvasName.sleep();
-  //Code to execute as long as the Canvas is open...
+  // Code to execute as long as the Canvas is open...
 }
 ~~~
 
@@ -52,8 +50,7 @@ using namespace tsgl;
 int main() {
   Canvas c(0, 0, 500, 600, "Animation Loop Example");
   c.start();
-  c.setBackgroundColor(WHITE);
-  //Drawing loop
+  // Drawing loop
   while(c.isOpen()) {
     c.sleep();
   }
@@ -70,11 +67,10 @@ using namespace tsgl;
 int main() {
   Canvas c(0, 0, 500, 600, "Animation Loop Example");
   c.start();
-  c.setBackgroundColor(WHITE);
-  //Let's draw a circle!
-  Circle circle(250, 300, 50);
+  // Let's draw a circle!
+  Circle circle(-200, 0, 0, 50, 0, 0, 0, BLACK);
   c.add( &circle );
-  //Drawing loop
+  // Drawing loop
   while(c.isOpen()) {
     c.sleep();
   }
@@ -83,6 +79,8 @@ int main() {
 ~~~
 
 Compile and run the code. A black circle should appear in the center. We create the circle outside the drawing loop because we only want to create and add it one time. Once it has been added, it will stay until we tell the Canvas to remove it.
+
+<img src="https://github.com/samuelth47/TSGL/blob/fix-api/wiki_media/Tutorial6_Circle.png" width=400 height=500/>
 
 But wait...it's not doing anything. It's just sitting there!
 
@@ -97,24 +95,25 @@ using namespace tsgl;
 int main() {
   Canvas c(0, 0, 500, 600, "Animation Loop Example");
   c.start();
-  c.setBackgroundColor(WHITE);
-  //Store the x and y-coordinate values in variables outside of the loop
-  int x = 250, y = 300;
+  // Store the x, y, and z coordinate values in variables outside of the loop
+  int x = -200, y = 0, z = 0;
   //Let's draw a circle!
-  Circle circle(x, y, 50);
-  c.add(&circle);
-  //Drawing loop
+  Circle circle(x, y, z, 50, 0, 0, 0, BLACK);
+  c.add( &circle );
+  // Drawing loop
   while(c.isOpen()) {
     c.sleep();
-    //Pass the x and y coordinates
-    circle.setCenter(x, y);
-    //And change the x-coordinate once the circle has been drawn
+    // Pass the x, y, and z coordinates
+    circle.setCenter(x, y, z);
+    // And change the x-coordinate once the circle has been drawn
     x += 2;
   }
   c.wait();
 }
 ~~~
 Recompile and run the code. The circle should move from left to right.
+
+<img src="https://github.com/samuelth47/TSGL/blob/fix-api/wiki_media/Tutorial6_Animation1.gif" width=400 height=500/>
 
 The circle just moves off screen though...is there anyway to make it so that once it goes off screen it gets redrawn back onto the screen?
 
@@ -127,29 +126,30 @@ using namespace tsgl;
 int main() {
   Canvas c(0, 0, 500, 600, "Animation Loop Example");
   c.start();
-  c.setBackgroundColor(WHITE);
-  //Store the x and y-coordinate values in variables outside of the loop
-  int x = 250, y = 300;
-  //Let's draw a circle!
-  Circle circle(x, y, 50);
-  c.add(&circle);
-  //Drawing loop
+  // Store the x, y, and z coordinate values in variables outside of the loop
+  int x = -200, y = 0, z = 0;
+  // Let's draw a circle!
+  Circle circle(x, y, z, 50, 0, 0, 0, BLACK);
+  c.add( &circle );
+  // Drawing loop
   while(c.isOpen()) {
     c.sleep();
-    //Check to see if we are off screen
-    if (x >= c.getWindowWidth()) {
-      x = 250; //If so, reset the x-coordinate
+    // Check to see if we are off screen
+    if (x >= c.getWindowWidth() / 2 - 50) {
+      x = -200; // If so, reset the x coordinate
     }
-    //Pass the x and y coordinates
-    circle.setCenter(x, y);
-    //And change the x-coordinate once the circle has been drawn
+    // Pass the x, y, and z coordinates
+    circle.setCenter(x, y, z);
+    // And change the x-coordinate once the circle has been drawn
     x += 2;
   }
   c.wait();
 }
 ~~~
 
-```c.getWindowWidth()``` is the accessor for the width of the current Canvas. If the x-coordinate value is greater than or equal to that value, then it gets reset back to 250 and so appears to be animated!
+<img src="https://github.com/samuelth47/TSGL/blob/fix-api/wiki_media/Tutorial6_Animation2.gif" width=400 height=500/>
+
+```c.getWindowWidth()``` is the accessor for the width of the current Canvas. If the x-coordinate value is greater than or equal to that value, then it gets reset back to -200 and so appears to be animated!
 
 There is also another accessor method, ```getWindowHeight()```, which gets the height of the current Canvas.
 
@@ -164,7 +164,7 @@ In sum, in order to have an animation, follow these steps:
 ~~~{.cpp}
 while(canvasName.isOpen()) {
   canvasName.sleep();
-  //Code to change something....
+  // Code to change something....
 }
 ~~~
 
@@ -181,24 +181,23 @@ Let's see what happens when we pass that constant as a parameter:
 using namespace tsgl;
 
 int main() {
-  Canvas c(0, 0, 500, 600, "Animation Loop Example", FRAME);
+  Canvas c(0, 0, 500, 600, "Animation Loop Example", GRAY, nullptr, FRAME);
   c.start();
-  c.setBackgroundColor(WHITE);
-  //Store the x and y-coordinate values in variables outside of the loop
-  int x = 250, y = 300;
-  //Let's draw a circle!
-  Circle circle(x, y, 50);
-  c.add(&circle);
-  //Drawing loop
+  // Store the x, y, and zcoordinate values in variables outside of the loop
+  int x = -200, y = 0, z = 0;
+  // Let's draw a circle!
+  Circle circle(x, y, z, 50, 0, 0, 0, BLACK);
+  c.add( &circle );
+  // Drawing loop
   while(c.isOpen()) {
     c.sleep();
-    //Check to see if we are off screen
-    if (x >= c.getWindowWidth()) {
-      x = 250; //If so, reset the x-coordinate
+    // Check to see if we are off screen
+    if (x >= c.getWindowWidth() / 2 - 50) {
+      x = -200; // If so, reset the x-coordinate
     }
-    //Pass the x and y coordinates
-    circle.setCenter(x, y);
-    //And change the x-coordinate once the circle has been drawn
+    // Pass the x and y coordinates
+    circle.setCenter(x, y, z);
+    // And change the x-coordinate once the circle has been drawn
     x += 2;
   }
   c.wait();
@@ -214,24 +213,24 @@ However, if we alter the timer length parameter, we can change the speed of the 
 using namespace tsgl;
 
 int main() {
-  Canvas c(0, 0, 500, 600, "Animation Loop Example", FRAME / 2);
+  int main() {
+  Canvas c(0, 0, 500, 600, "Animation Loop Example", GRAY, nullptr, FRAME / 2);
   c.start();
-  c.setBackgroundColor(WHITE);
-  //Store the x and y-coordinate values in variables outside of the loop
-  int x = 250, y = 300;
-  //Let's draw a circle!
-  Circle circle(x, y, 50);
-  c.add(&circle);
-  //Drawing loop
+  // Store the x, y, and zcoordinate values in variables outside of the loop
+  int x = -200, y = 0, z = 0;
+  // Let's draw a circle!
+  Circle circle(x, y, z, 50, 0, 0, 0, BLACK);
+  c.add( &circle );
+  // Drawing loop
   while(c.isOpen()) {
     c.sleep();
-    //Check to see if we are off screen
-    if (x >= c.getWindowWidth()) {
-      x = 250; //If so, reset the x-coordinate
+    // Check to see if we are off screen
+    if (x >= c.getWindowWidth() / 2 - 50) {
+      x = -200; // If so, reset the x-coordinate
     }
-    //Pass the x and y coordinates
-    circle.setCenter(x, y);
-    //And change the x-coordinate once the circle has been drawn
+    // Pass the x and y coordinates
+    circle.setCenter(x, y, z);
+    // And change the x-coordinate once the circle has been drawn
     x += 2;
   }
   c.wait();
