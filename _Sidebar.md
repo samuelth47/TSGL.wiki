@@ -7,6 +7,10 @@
       * [WSL](https://github.com/samuelth47/TSGL/blob/master/Windows/readmeWSL.md)  
       * [Cygwin](https://github.com/samuelth47/TSGL/blob/master/Windows/readmeCygwin.md) 
 
+## Basics
+
+* [Building Programs](https://github.com/samuelth47/TSGL/wiki/Building-Programs)
+
 ## Tutorials 2.0
 
 * [Using Background](https://github.com/samuelth47/TSGL/wiki/Using-Background)
