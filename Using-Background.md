@@ -25,7 +25,7 @@ For now, let's focus on the Background:
 int main() {
     Canvas c(0, 0, 600, 400, "Hello World!", GRAY);
 
-    Background *bgp = c.getBackground()
+    Background *bgp = c.getBackground();
 
     c.start();
     c.wait();
