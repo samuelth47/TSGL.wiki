@@ -4,7 +4,7 @@ So, you've downloaded and installed TSGL. Congrats! Now what? Well, there's a *l
 
 The Background is used for creating static visualizations.
 
-***Linux/Mac/WSL/Cygwin users***: Start off by creating a folder and name it "Tutorial1". Create a file inside of Tutorial1 and name it "hello.cpp". Then, navigate to the TSGL-master folder and into the genericMakefile folder. Copy the Makefile into Tutorial1 and change the "TARGET" line so that "program" is now "hello".
+***Linux/Mac/WSL/Cygwin users***: Start off by creating a folder and name it "Tutorial1". Create a file inside of Tutorial1 and name it "hello.cpp". Then, navigate to the cloned TSGL folder and into the genericMakefile folder. Copy the Makefile into Tutorial1 and change the "TARGET" line so that "program" is now "hello".
 
 ***All platforms:*** Follow the steps in the [[Building Programs]] page on how to compile and run the program (This is a single-file program).
 
@@ -19,13 +19,16 @@ using namespace tsgl;
 
 Moving forward, let's add some code that will create and initialize a Background and a Canvas. A Canvas is essentially a screen that draws and displays whatever it is that you want to draw and display. There's a special kind of Canvas, the CartesianCanvas, that we will look at later on.
 
-For now, let's focus on the normal Canvas:
+For now, let's focus on the Background:
 
 ~~~{.cpp}
 int main() {
-  Canvas c(0, 0, 600, 350, "Hello World!", WHITE);
-  c.start();
-  c.wait();
+    Canvas c(0, 0, 600, 400, "Hello World!", GRAY);
+
+    Background *bgp = c.getBackground()
+
+    c.start();
+    c.wait();
 }
 ~~~
 
@@ -45,12 +48,10 @@ The starting point for the drawings is the center of the Canvas ```(300, 200)```
 using namespace tsgl;
 
 int main() {
-    Canvas c(0, 0, 600, 400, "Hello World!", WHITE);
-    c.start();
-
-    //create Canvas and Background
     Canvas c(0, 0, 600, 400, "Hello World!", GRAY);
     Background *bgp = c.getBackground();
+
+    c.start();
 
     //'H'
     bgp -> drawLine(-200, 50, 0, -200, -50, 0, 0, 0, 0, BLACK);
@@ -81,12 +82,12 @@ int main() {
 
 To draw the `O`, we drew two ellipses on top of each other, the smaller one taking the color of the background. This way the ellipse looks unfilled.
 
-We will examine the ```Line``` and ```Ellipse``` classes in the [[Using Shapes]] tutorial. For now, just know that ```Line()``` creates a Line, ```Ellipse()``` creates a filled ellipse, and ```bgp ->``` draws any Drawable object to the Background.
+We will examine the ```Line``` and ```Ellipse``` classes in the [[Using Shapes]] tutorial. For now, just know that ```Line()``` creates a Line, ```Ellipse()``` creates a filled ellipse, and `bgp ->` draws any Drawable object to the Background.
 
-Our code is now complete! Compile the code, and then once it has compiled correctly, run it. A window should pop up with "Hello" written on it. To close the window, press the ESC key or click the 'x' in one of the corners.
+Our code is now complete! Compile the code using `make`, and then once it has compiled correctly, run it using `./hello.cpp`. A window should pop up with "Hello" written on it. To close the window, press the ESC key or click the 'x' in one of the corners.
 
 Please note that the ```c.start()``` and ```c.wait()``` methods *MUST* be used at least once when working with the Canvas class. Bad things will happen if you do not have these methods and decide to draw something on a Canvas.
 
 You've just made your first TSGL project, congratulations!
 
-Next up, in [[Using Shapes]], we take a look at how to draw shapes onto a Canvas.
+Next up, in [[Using Canvas]], we take a look at how to draw shapes onto a Canvas.
