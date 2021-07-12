@@ -1,12 +1,10 @@
 You don't have to color inside of the lines with this library.
 
-***Linux/Mac users:*** Follow the steps from the previous tutorials. Name the folder "Tutorial4" and the file "colors.cpp". Replace "program" in the "TARGET" line of the Makefile with "colors".
+***Linux/Mac/WSL/Cygwin users:*** Follow the steps from the previous tutorials. Name the folder "Tutorial4" and the file "colors.cpp". Replace "program" in the "TARGET" line of the Makefile with "colors".
 
-***Windows users:*** Follow the steps from the previous tutorials. Name the Solution folder "Tutorial4" and the Visual Studio project "Color". After adding the Property sheet, name the .cpp file "colors.cpp".
+***All platforms:*** Follow the steps in the [[Building Programs]] page on how to compile and run the program (This is a single-file program).
 
-***All three platforms:*** Follow the steps in the [[Building Programs]] page on how to compile and run the program (Linux/Mac users, this is a single-file program).
-
-To begin, there are different scales that contain different representations of a color. In the TSGL library these scales are used: RGBA and HSVA.
+To begin, there are different scales that contain different representations of a color. In the TSGL library these scales are used: `RGBA` and `HSVA`.
 
 On both scales, a color has four components. However, the components represent entirely different things on the two scales.
 
@@ -98,6 +96,7 @@ Now, given these three structs, the question remains: "How can I use these in dr
 
 Well, as seen in the previous tutorial with shapes, you can draw a shape or line in a non-default color by passing a color parameter. You can create a ```ColorInt/ColorFloat/ColorHSV``` struct that creates the color that you want and then pass that as the color parameter in the draw method.
 
+## Example
 Let's draw the flag of Norway as an example:
 
 ~~~{.cpp}
@@ -105,30 +104,31 @@ Let's draw the flag of Norway as an example:
 using namespace tsgl;
 
 int main() {
-  ColorInt red(255, 0, 45);
-  //This uses the blend() method from the Colors class
-  ColorInt darkBlue = Colors::blend(BLUE, BLACK);
-  ColorInt white(255, 255, 255);
+    //This uses the blend() method from the Colors class
+    Canvas c(0, 0, 300, 200, "Color Example", RED);
 
-  Canvas c(0, 0, 800, 600, "Color Example");
-  c.start();
-  c.setBackgroundColor(red);
-  //White rectangles
-  Rectangle whiteRec1(0, 200, 800, 350, white);
-  Rectangle whiteRec2(250, 0, 400, 600, white);
-  c.add( &whiteRec1 ); c.add( &whiteRec2 );
-  //Blue rectangles
-  Rectangle blueRec1(285, 0, 365, 600, darkBlue);
-  Rectangle blueRec2(0, 240, 800, 310, darkBlue);
-  c.add( &blueRec1 ); c.add( &blueRec2 );
-  c.wait();
+    ColorInt darkBlue= Colors::blend(BLUE, BLACK);
+
+    c.start();
+
+    //White rectangles
+    Rectangle whiteRec1(-50, 0, 0, 60, 200, 0, 0, 0, WHITE);
+    Rectangle whiteRec2(0, 0, 0, 300,60 , 0, 0, 0, WHITE);
+    c.add( &whiteRec1 ); c.add( &whiteRec2 );
+
+    //Blue rectangles
+    Rectangle blueRec1(-50, 0, 1, 30, 200, 0, 0, 0, darkBlue);
+    Rectangle blueRec2(0, 0, 0, 300, 30, 0, 0, 0, darkBlue);
+    c.add( &blueRec1 ); c.add( &blueRec2 );
+
+    c.wait();
 }
 ~~~
-Compile and run. The flag of Norway will be drawn!
+Compile using `make` and run using `./colors`. The flag of Norway will be drawn! It should look like this:
 
-The code will create ```ColorInt``` structs: ```red```, ```darkBlue```, and ```white``` and then create and initialize a Canvas object. It will then use the Canvas' ```setBackgroundColor()``` method and set the background color to ```red```. Then, it will use ```darkBlue``` and ```white``` and ```Rectangle()``` to draw the rectangles of the flag.
+<img src="https://github.com/samuelth47/TSGL/blob/fix-api/wiki_media/Tutorial5_color.jpg" width="300" height="200">
 
-```setBackgroundColor()``` takes in only one parameter, a color to use for the background.
+The code will create ```ColorInt``` a structs,  ```darkBlue``` and then create and initialize a Canvas object. Then, it will use ```darkBlue``` and ```Rectangle()``` to draw the rectangles of the flag.
 
 You may have also noticed that another method, ```blend()```, is being used to blend ```BLUE``` and ```BLACK``` together in order to create ```darkBlue```. That method is located in the ```Colors``` class and takes in these parameters:
 
