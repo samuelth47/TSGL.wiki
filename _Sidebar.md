@@ -9,6 +9,10 @@
 
 ## Tutorials 2.0
 
+* [Using Background](https://github.com/samuelth47/TSGL/wiki/Using-Backround)
+* [Using Canvas](https://github.com/samuelth47/TSGL/wiki/Using-Canvas)
 * [Using Shapes](https://github.com/samuelth47/TSGL/wiki/Using-Shapes)
 * [Using Text and Images](https://github.com/samuelth47/TSGL/wiki/Using-Text-and-Images)
+* [Using Colors](https://github.com/samuelth47/TSGL/wiki/Using-Colors)
 * [Editing Animation Loops](https://github.com/samuelth47/TSGL/wiki/Editing-Animation-Loops)
+* [Using Functions](https://github.com/samuelth47/TSGL/wiki/Using-Functions)
