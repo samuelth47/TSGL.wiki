@@ -78,7 +78,7 @@ We will examine the ```Line``` and ```Ellipse``` classes in the [[Using Shapes]]
 
 Our code is now complete! Compile the code using ```make```, and then once it has compiled correctly, run it using ```./tutorial2```. A window should pop up with "Hello" written on it. To close the window, press the ESC key or click the 'x' in one of the corners.
 
-![me](https://github.com/samuelth47/TSGL/blob/fix-api/wiki_media/Tutorial2.png)
+<img src="https://github.com/samuelth47/TSGL/blob/fix-api/wiki_media/Tutorial2.png" width=800 height=400/>
 
 Please note that the ```c.start()``` and ```c.wait()``` methods *MUST* be used at least once when working with the Canvas class. Bad things will happen if you do not have these methods and decide to draw something on a Canvas.
 
