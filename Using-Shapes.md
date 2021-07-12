@@ -49,7 +49,7 @@ int main() {
 
 Compile and run it. A window should appear with a circle drawn in the center.
 
-<img src="https://github.com/samuelth47/TSGL/blob/fix-api/wiki_media/Tutorial3_Circle.png" width=800 height=750/>
+<img src="https://github.com/samuelth47/TSGL/blob/fix-api/wiki_media/Tutorial3_Circle.png" width=500 height=500/>
 
 The ```Circle()``` constructor takes these parameters:
 
@@ -137,7 +137,7 @@ int main() {
 
 Compile and run it. A filled black circle, triangle, and rectangle should appear on a white screen.
 
-<img src="https://github.com/samuelth47/TSGL/blob/fix-api/wiki_media/Tutorial3_Shapes.png" width=800 height=750/>
+<img src="https://github.com/samuelth47/TSGL/blob/fix-api/wiki_media/Tutorial3_Shapes.png" width=500 height=500/>
 
 You can also draw regular lines:
 
@@ -160,7 +160,7 @@ Line l(-300, 200, 0, -250, -50, 0, 0, 0, 0, PURPLE);
 
 Compile and run it for the final result.
 
-<img src="https://github.com/samuelth47/TSGL/blob/fix-api/wiki_media/Tutorial3_Shapes2.png" width=800 height=750/>
+<img src="https://github.com/samuelth47/TSGL/blob/fix-api/wiki_media/Tutorial3_Shapes2.png" width=500 height=500/>
 
 Check out the documentation in the [TSGL API](http://calvin-cs.github.io/TSGL/html/annotated.html) page to learn more about the variety of shapes for both the Background and Canvas.
 
