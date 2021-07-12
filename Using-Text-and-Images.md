@@ -166,6 +166,7 @@ For the purposes of this tutorial, we used `background.jpg`.
 
 Recompile and run. The image should now appear and the text "Hello, World!" should be drawn on top of it.
 The final result should look like this:
+
 <img src="https://github.com/samuelth47/TSGL/blob/fix-api/wiki_media/tutorial4_text%26image.jpg" width="500" height="500">
 
 In sum, you can create text using `drawText()` or `Text()` and Images using `Image()`.
