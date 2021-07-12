@@ -6,7 +6,7 @@ The Background is used for creating static visualizations.
 
 ***Linux/Mac/WSL/Cygwin users***: Start off by creating a folder and name it "Tutorial1". Create a file inside of Tutorial1 and name it "hello.cpp". Then, navigate to the TSGL-master folder and into the genericMakefile folder. Copy the Makefile into Tutorial1 and change the "TARGET" line so that "program" is now "hello".
 
-***All platforms:*** Follow the steps in the [[Building Programs]] page on how to compile and run the program (Linux/Mac users, this is a single-file program).
+***All platforms:*** Follow the steps in the [[Building Programs]] page on how to compile and run the program (This is a single-file program).
 
 Now, we'll be writing in C++, so let's place our #include and using directives:
 
