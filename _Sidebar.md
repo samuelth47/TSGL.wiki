@@ -16,3 +16,4 @@
 * [Using Colors](https://github.com/samuelth47/TSGL/wiki/Using-Colors)
 * [Editing Animation Loops](https://github.com/samuelth47/TSGL/wiki/Editing-Animation-Loops)
 * [Using Functions](https://github.com/samuelth47/TSGL/wiki/Using-Functions)
+* [Using KeyBoard And Mouse]((https://github.com/samuelth47/TSGL/wiki/Using-Keyboard-And-Mouse)
