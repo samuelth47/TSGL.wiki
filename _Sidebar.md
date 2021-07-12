@@ -9,6 +9,7 @@
 
 ## Basics
 
+* [TSGL API](https://samuelth47.github.io/TSGL/)
 * [Building Programs](https://github.com/samuelth47/TSGL/wiki/Building-Programs)
 
 ## Tutorials 2.0
