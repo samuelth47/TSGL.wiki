@@ -84,7 +84,9 @@ To draw the `O`, we drew two ellipses on top of each other, the smaller one taki
 
 We will examine the ```Line``` and ```Ellipse``` classes in the [[Using Shapes]] tutorial. For now, just know that ```Line()``` creates a Line, ```Ellipse()``` creates a filled ellipse, and `bgp ->` draws any Drawable object to the Background.
 
-Our code is now complete! Compile the code using `make`, and then once it has compiled correctly, run it using `./hello.cpp`. A window should pop up with "Hello" written on it. To close the window, press the ESC key or click the 'x' in one of the corners.
+Our code is now complete! Compile the code using `make`, and then once it has compiled correctly, run it using `./hello.cpp`. A window should pop up with "Hello" written on it. To close the window, press the ESC key or click the 'x' in one of the corners. It should look like this:
+
+<img src="https://github.com/samuelth47/TSGL/blob/fix-api/wiki_media/Background.jpg" width="500" height="400">
 
 Please note that the ```c.start()``` and ```c.wait()``` methods *MUST* be used at least once when working with the Canvas class. Bad things will happen if you do not have these methods and decide to draw something on a Canvas.
 
