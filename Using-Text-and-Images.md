@@ -67,6 +67,10 @@ int main() {
 
 ~~~
 
+It should look like this:
+
+<img src="https://github.com/samuelth47/TSGL/blob/fix-api/wiki_media/tutorial4_text.jpg" width="500" height="500">
+
 `drawText()` and `Text()` create a text item. They take in these parameters:
 
 * The x-coordinate of the Text's center location(`0`)
@@ -94,8 +98,8 @@ int main() {
 
     c.start();
 
-    Image img(0, 0, 0, "filename.jpg", 300, 350, 0, 0, 0, 1.0f)
-    c.add(&img)
+    Image img(0, 0, 0, "filename.jpg", 300, 350, 0, 0, 0, 1.0f);
+    c.add(&img);
 
     c.wait();
 }
@@ -115,13 +119,17 @@ int main() {
 
     c.start();
 
-    Image img(0, 0, 0, "background.jpg", 300, 350, 0, 0, 0, 1.0f)
-    c.add(&img)
+    Image img(0, 0, 0, "background.jpg", 300, 350, 0, 0, 0, 1.0f);
+    c.add(&img);
 
     c.wait();
 }
 
 ~~~
+
+It should look like this:
+
+<img src="https://github.com/samuelth47/TSGL/blob/fix-api/wiki_media/tutorial4_image.jpg" width="500" height="500">
 
 Both take in these parameters:
 
