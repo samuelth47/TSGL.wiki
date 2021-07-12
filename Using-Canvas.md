@@ -78,6 +78,8 @@ We will examine the ```Line``` and ```Ellipse``` classes in the [[Using Shapes]]
 
 Our code is now complete! Compile the code using ```make```, and then once it has compiled correctly, run it using ```./tutorial2```. A window should pop up with "Hello" written on it. To close the window, press the ESC key or click the 'x' in one of the corners.
 
+![me](https://github.com/samuelth47/TSGL/blob/fix-api/wiki_media/Tutorial2.png)
+
 Please note that the ```c.start()``` and ```c.wait()``` methods *MUST* be used at least once when working with the Canvas class. Bad things will happen if you do not have these methods and decide to draw something on a Canvas.
 
 There are also special types of Canvases for different situations. CartesianCanvas also draws lines and circles, but using methods like ```c.drawLine()``` and ```c.drawCircle()```, rather than the object oriented approach, and on a Cartesian coordinate system instead. RasterCanvas and CartesianRasterCanvas are used like their non-Raster equivalents, but they render each object once and then it cannot be removed with ```c.remove()```. RasterCanvas is particularly useful for drawing points. See the Mandelbrot example for a use of the RasterCanvas.
