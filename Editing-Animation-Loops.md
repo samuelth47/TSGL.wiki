@@ -86,7 +86,7 @@ But wait...it's not doing anything. It's just sitting there!
 
 That's because we haven't told the Canvas to move it in our drawing loop.
 
-In order to make it move, we can set its location and change the x and y-coordinates so that the Canvas moves it every frame, like so:
+In order to make it move, we can set its location and change the x, y, and z coordinates so that the Canvas moves it every frame, like so:
 
 ~~~{.cpp}
 #include <tsgl.h>
@@ -195,7 +195,7 @@ int main() {
     if (x >= c.getWindowWidth() / 2 - 50) {
       x = -200; // If so, reset the x-coordinate
     }
-    // Pass the x and y coordinates
+    // Pass the x, y, and z coordinates
     circle.setCenter(x, y, z);
     // And change the x-coordinate once the circle has been drawn
     x += 2;
@@ -228,7 +228,7 @@ int main() {
     if (x >= c.getWindowWidth() / 2 - 50) {
       x = -200; // If so, reset the x-coordinate
     }
-    // Pass the x and y coordinates
+    // Pass the x, y, and z coordinates
     circle.setCenter(x, y, z);
     // And change the x-coordinate once the circle has been drawn
     x += 2;
@@ -238,6 +238,8 @@ int main() {
 ~~~
 
 Recompile and run. Dividing the ```FRAME``` constant by 2 will speed up the animation!
+
+<img src="https://github.com/samuelth47/TSGL/blob/fix-api/wiki_media/Tutorial6_Animation3.gif" width=400 height=500/>
 
 We encourage you to try other divisors and see how they affect the animation rate!
 
