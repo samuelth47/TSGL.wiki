@@ -28,6 +28,7 @@ int main() {
     Background *bgp = c.getBackground();
 
     c.start();
+    // code goes here
     c.wait();
 }
 ~~~
