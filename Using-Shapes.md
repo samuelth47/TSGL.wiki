@@ -1,12 +1,12 @@
-TSGL has a wide assortment of shapes. Rectangles, triangles, concave and convex polygons are just some of the shapes that you can draw.  To draw a given shape, the Canvas class has draw methods that will create and draw a corresponding shape on a Canvas object.
+TSGL has a wide assortment of shapes. Rectangles, triangles, concave and convex polygons are just some of the shapes that you can draw. To draw a given shape, you can use the Background of a Canvas or you can use the Canvas itself. 
+
+The distinction between drawing to the Background or to the Canvas is that the Background is used for static drawing where the Canvas is used for dynamic drawings.
 
 Let’s look at some examples.
 
-***Linux/Mac user:*** Create a new folder and name it "Tutorial2". Create a file inside of that folder and call it "shapes.cpp". Copy over the generic Makefile from the TSGL-master folder and change the "TARGET" line so that it now says "shapes" instead of "program".
+***Linux/Mac/WSL/Cygwin user:*** Create a new folder and name it "Tutorial3". Create a file inside of that folder and call it "shapes.cpp". Copy over the generic Makefile from the TSGL folder and change the "TARGET" line so that it now says "shapes" instead of "program".
 
-***Windows users:*** Create a Solution folder and name it "Tutorial2". Add a Visual Studio project to that folder and name it "Shape". Go to the Property Manager and right click on that project. Add the testProperties Property sheet (located in the TSGL-master folder). Go back to the Solution Explorer and open up Tutorial2. Add a .cpp to Shape and name it "shapes.cpp".
-
-***All three platforms:*** Follow the steps in the [[Building Programs]] page on how to compile and run the program (Linux/Mac users, this is a single-file program).
+***All platforms:*** Follow the steps in the [[Building Programs]] page on how to compile and run the program (this is a single-file program).
 
 ~~~{.cpp}
 #include <tsgl.h>
@@ -15,8 +15,7 @@ using namespace tsgl;
 int main() {
   Canvas c(0, 0, 500, 600, "Shapes!");
   c.start();
-  c.setBackgroundColor(WHITE);
-  Circle circle(250, 300, 50);
+  Circle circle(0, 0, 0, 100, 0, 0, 0, RED);
   c.add( &circle );
   c.wait();
 }
@@ -24,50 +23,68 @@ int main() {
 
 Compile and run it. A window should appear with a circle drawn in the center.
 
+<img src="https://github.com/samuelth47/TSGL/blob/fix-api/wiki_media/Tutorial3_Circle.png" width=800 height=750/>
+
 The ```Circle()``` constructor takes these parameters:
 
-* x-coordinate for the center of the circle (```250```).
-* y-coordinate for the center of the circle (```300```).
-* The radius of the circle (```50```).
-* The color of the circle (optional parameter; set to ```BLACK``` by default).
+* x-coordinate for the center of the circle (```0```).
+* y-coordinate for the center of the circle (```0```).
+* z-coordinate for the depth of the circle in 3D space (```0```).
+* The radius of the circle (```100```).
+* The yaw of the circle in 3D space (```0```).
+* The pitch of the circle in 3D space (```0```).
+* The roll of the circle in 3D space (```0```).
+* The color of the circle (```RED```). (Optional parameter: ColorFloat()).
+
+See the [[3DTutorial]] for using the 3D space elements.
 
 The ```Circle()``` constructor lets you specify the optional color argument like so:
 
 ~~~{.cpp}
-  Circle circle(250, 300, 50, RED);  //Color = RED
+  Circle circle(0, 0, 0, 100, 0, 0, 0, BLUE);  //Color = BLUE
 ~~~
 
 Rectangles are created in a similar fashion:
 
 ~~~{.cpp}
-  Rectangle rec(50, 100, 50, 100);
+  Rectangle rec(250, 200, 0, 100, 200, 0, 0, 0, BLUE);
 ~~~
 
 ```Rectangle()``` takes in these parameters:
 
-* x-coordinate for the top left corner of the rectangle (```50```).
-* y-coordinate for the top left corner of the rectangle (```100```).
+* x-coordinate for the center of the rectangle (```250```).
+* y-coordinate for the center of the rectangle (```200```).
+* z-coordinate for the depth of the rectangle in 3D space (```0```).
 * width of the rectangle (```50```).
 * height of the rectangle (```100```).
-* The color of the rectangle (optional parameter; set to ```BLACK``` by default).
+* The yaw of the rectangle in 3D space (```0```).
+* The pitch of the rectangle in 3D space (```0```).
+* The roll of the rectangle in 3D space (```0```).
+* The color of the rectangle (```BLUE```). (Optional parameter: ColorFloat()).
 
 How about a triangle? Well:
 
 ~~~{.cpp}
-  Triangle tri(150, 100, 250, 200, 150, 300);
+  Triangle tri(-150, -100, 0, -300, -200, 0, -150, -300, 0, 0, 0, 0, GREEN);
 ~~~
 
 ```Triangle()``` takes in these parameters:
 
-* x-coordinate for the first point of the triangle (```150```).
-* y-coordinate for the first point of the triangle (```100```).
-* x-coordinate for the second point of the triangle (```250```).
-* y-coordinate for the second point of the triangle (```200```).
-* x-coordinate for the third point of the triangle (```150```).
-* y-coordinate for the third point of the triangle (```300```).
-* The color of the triangle (optional parameter; set to ```BLACK``` by default).
+* x-coordinate for the first point of the triangle (```-150```).
+* y-coordinate for the first point of the triangle (```-100```).
+* z-coordinate for the first point of the triangle in 3D space (```0```).
+* x-coordinate for the second point of the triangle (```-300```).
+* y-coordinate for the second point of the triangle (```-200```).
+* z-coordinate for the second point of the triangle in 3D space (```0```).
+* x-coordinate for the third point of the triangle (```-150```).
+* y-coordinate for the third point of the triangle (```-300```).
+* z-coordinate for the third point of the triangle in 3D space (```0```).
+* The yaw of the triangle in 3D space (```0```).
+* The pitch of the triangle in 3D space (```0```).
+* The roll of the triangle in 3D space (```0```).
+* The color of the triangle (```GREEN```). (Optional parameter: ColorFloat()).
 
-In essence, whenever you draw a shape, the first few parameters are for the x and y-coordinates of the points of the shape and the last one is optional for the color.
+In essence, whenever you draw a shape, the first few parameters are for the x and y-coordinates of the points of the shape and the last one is for the color.
 
 After creating any shape, it must be added to a Canvas before it is visible. Like so:
 ~~~{.cpp}
@@ -82,32 +99,42 @@ Putting all of this code together:
 using namespace tsgl;
 
 int main() {
-  Canvas c(0, 0, 500, 600, "Shapes!");
-  c.start();
-  c.setBackgroundColor(WHITE);
-  Circle circle(250, 300, 50);  //Circle
-  Rectangle rec(50, 100, 100, 200);  //Rectangle
-  Triangle tri(150, 100, 250, 200, 150, 300);  //Triangle
-  c.add( &circle ); c.add( &rec ); c.add( &tri );
-  c.wait();
+    Canvas c(0, 0, 800, 750, "Shapes!");
+    c.start();
+    Circle circle(0, 0, 0, 100, 0, 0, 0, RED);
+    Rectangle rec(250, 200, 0, 100, 200, 0, 0, 0, BLUE);
+    Triangle tri(-150, -100, 0, -300, -200, 0, -150, -300, 0, 0, 0, 0, GREEN);  //Triangle
+    c.add( &circle ); c.add( &rec ); c.add( &tri );
+    c.wait();
 }
 ~~~
 
 Compile and run it. A filled black circle, triangle, and rectangle should appear on a white screen.
 
+<img src="https://github.com/samuelth47/TSGL/blob/fix-api/wiki_media/Tutorial3_Shapes.png" width=800 height=750/>
+
 You can also draw regular lines:
 
 ~~~{.cpp}
-Line l(10, 20, 30, 40, PURPLE);
+Line l(-300, 200, 0, -250, -50, 0, 0, 0, 0, PURPLE);
 ~~~
 
 ```Line()``` takes in these parameters:
 
-* x-coordinate of the first point of the line (```10```).
-* y-coordinate of the first point of the line (```20```).
-* x-coordinate of the second point of the line (```30```).
-* y-coordinate of the second point of the line (```40```).
-* The color of the line (```PURPLE```) (optional parameter; set to ```BLACK``` by default.).
+* x-coordinate of the first point of the line (```-300```).
+* y-coordinate of the first point of the line (```200```).
+* z-coordinate for the first point of the line in 3D space (```0```).
+* x-coordinate of the second point of the line (```-250```).
+* y-coordinate of the second point of the line (```-50```).
+* z-coordinate for the second point of the line in 3D space (```0```).
+* The yaw of the line in 3D space (```0```).
+* The pitch of the line in 3D space (```0```).
+* The roll of the line in 3D space (```0```).
+* The color of the line (```PURPLE```). (Optional parameter: ColorFloat()).
+
+Compile and run it for the final result.
+
+<img src="https://github.com/samuelth47/TSGL/blob/fix-api/wiki_media/Tutorial3_Shapes2.png" width=800 height=750/>
 
 Check out the documentation in the [TSGL API](http://calvin-cs.github.io/TSGL/html/annotated.html) page to learn more about the variety of shapes.
 
