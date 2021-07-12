@@ -129,13 +129,14 @@ int main() {
     c.start();
     Circle circle(0, 0, 0, 100, 0, 0, 0, RED);
     Rectangle rec(250, 200, 0, 100, 200, 0, 0, 0, BLUE);
-    Triangle tri(-150, -100, 0, -300, -200, 0, -150, -300, 0, 0, 0, 0, GREEN);  //Triangle
+    Triangle tri(-150, -100, 0, -300, -200, 0, -150, -300, 0, 0, 0, 0, GREEN);
     c.add( &circle ); c.add( &rec ); c.add( &tri );
+    c.remove( &rec );
     c.wait();
 }
 ~~~
 
-Compile and run it. A filled black circle, triangle, and rectangle should appear on a white screen.
+Compile and run it. A circle and triangle should appear since we removed the rectangle.
 
 <img src="https://github.com/samuelth47/TSGL/blob/fix-api/wiki_media/Tutorial3_Shapes.png" width=500 height=500/>
 
