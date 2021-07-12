@@ -159,6 +159,24 @@ Line l(-300, 200, 0, -250, -50, 0, 0, 0, 0, PURPLE);
 * The roll of the line in 3D space (```0```).
 * The color of the line (```PURPLE```). (Optional parameter: ColorFloat()).
 
+~~~{.cpp}
+#include <tsgl.h>
+using namespace tsgl;
+
+int main() {
+    Canvas c(0, 0, 800, 750, "Shapes!");
+    c.start();
+    Circle circle(0, 0, 0, 100, 0, 0, 0, RED);
+    Rectangle rec(250, 200, 0, 100, 200, 0, 0, 0, BLUE);
+    Triangle tri(-150, -100, 0, -300, -200, 0, -150, -300, 0, 0, 0, 0, GREEN);
+    Line l(-300, 200, 0, -250, -50, 0, 0, 0, 0, PURPLE);
+    c.add( &circle ); c.add( &rec ); c.add( &tri );
+    c.add( &l );
+    // c.remove( &rec );
+    c.wait();
+}
+~~~
+
 Compile and run it for the final result.
 
 <img src="https://github.com/samuelth47/TSGL/blob/fix-api/wiki_media/Tutorial3_Shapes2.png" width=500 height=500/>
