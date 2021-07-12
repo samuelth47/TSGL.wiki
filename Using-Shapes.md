@@ -8,6 +8,32 @@ Let’s look at some examples.
 
 ***All platforms:*** Follow the steps in the [[Building Programs]] page on how to compile and run the program (this is a single-file program).
 
+## Background (for static drawings)
+
+This code draws shapes to the Background however, we go more in-depth using shapes on the Canvas since the Canvas provides the ability to add() and remove() shapes. 
+
+~~~{.cpp}
+#include <tsgl.h>
+using namespace tsgl;
+
+int main() {
+    Canvas c(0, 0, 800, 750, "Shapes!");
+
+    Background *bgp = c.getBackground();
+
+    c.start();
+    bgp -> drawCircle(0, 0, 0, 100, 0, 0, 0, RED);
+    bgp -> drawRectangle(250, 200, 0, 100, 200, 0, 0, 0, BLUE);
+    bgp -> drawTriangle(-150, -100, 0, -300, -200, 0, -150, -300, 0, 0, 0, 0, GREEN);
+    bgp -> drawLine(-300, 200, 0, -250, -50, 0, 0, 0, 0, PURPLE);
+    c.wait();
+}
+~~~
+
+The output of this code is the same as the code for drawing to the Canvas. Continue reading for the step-by-step tutorial.
+
+## Canvas (for dynamic drawings)
+
 ~~~{.cpp}
 #include <tsgl.h>
 using namespace tsgl;
@@ -136,7 +162,7 @@ Compile and run it for the final result.
 
 <img src="https://github.com/samuelth47/TSGL/blob/fix-api/wiki_media/Tutorial3_Shapes2.png" width=800 height=750/>
 
-Check out the documentation in the [TSGL API](http://calvin-cs.github.io/TSGL/html/annotated.html) page to learn more about the variety of shapes.
+Check out the documentation in the [TSGL API](http://calvin-cs.github.io/TSGL/html/annotated.html) page to learn more about the variety of shapes for both the Background and Canvas.
 
 That concludes this tutorial!
 
