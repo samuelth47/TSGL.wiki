@@ -40,7 +40,9 @@ int main() {
     Background *bgp = c.getBackground();
 
     c.start();
+
     bgp -> drawText(0, 0, 0, "Hello World!", FONT, 50, 0, 0, 0, BLACK);
+
     c.wait();
 }
 
@@ -58,8 +60,8 @@ int main() {
     c.start();
 
     Text hello(0, 0, 0, L"Hello World!", FONT, 50, 0, 0, 0, BLACK);
-
     c.add(&hello);
+
     c.wait();
 }
 
@@ -136,15 +138,37 @@ Both take in these parameters:
 
 The alpha value determines whether or not the image should be transparent. We will take a closer look at alpha values in the next tutorial, Using Colors.
 
+## Putting Text and Images together
+
 Let's look at an example where we first draw an image and then draw text on top of it. You can get pictures from the `pics` folder located in the `assets` folder which is located in the clone TSGL directory. TSGL handles `.jpg`, `.png`, and `.bmp` picture files perfectly fine. Copy over whatever picture file you would like to draw text on (either in your project folder) and then pass the full file name into the file name parameter for `Image()`.
 
-For the purposes of this tutorial, we used `background.jpg`:
+~~~{.cpp}
+#include <tsgl.h>
+using namespace tsgl;
+
+int main() {
+    Canvas c(0, 0, 500, 500, "Texture example", GRAY);
+
+    c.start();
+
+    Image img(0, 0, 0, "background.png", c.getWindowWidth(), c.getWindowHeight(), 0, 0, 0, 1.0f);
+    Text hello(0, 0, 0, L"Hello World!", FONT, 50, 0, 0, 0, BLACK);
+
+    c.add(&img);
+    c.add(&hello);
+
+    c.wait();
+}
+
+~~~
+c.getWindowWidth(), c.getWindowHeight() set the background to the size of the canvas.
+For the purposes of this tutorial, we used `background.jpg`.
 
 Recompile and run. The image should now appear and the text "Hello, World!" should be drawn on top of it.
+The final result should look like this:
+<img src="https://github.com/samuelth47/TSGL/blob/fix-api/wiki_media/tutorial4_text%26image.jpg" width="500" height="500">
 
-In sum, you can set the font using the ```setFont()``` method before rendering the text onto the Canvas. Then, you can create the actual text using ```Text()```.
-
-Images can be created using ```Image()```.
+In sum, you can create text using `drawText()` or `Text()` and Images using `Image()`.
 
 That concludes this tutorial!
 
