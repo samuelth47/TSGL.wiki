@@ -28,7 +28,7 @@ How about "Hello, World!"?
 
 Perfect. Now, let's set our font. For the purposes of this tutorial, we have a font file already inside your /usr/include, `FreeMono.ttf`. The font file (along with a plethora of others) is located in the `freefont` folder which is in the `assets` folder located in the `/usr/include/TSGL/assets/freefont` for Linux/WSL/Cygwin and `/usr/local/include/TSGL/assets/freefont` for macOS. We have created a `FONT` environment variable, so to use it you just call `FONT`.
 
-TSGL is compatible with FreeType fonts, but it can also use other fonts.
+TSGL is compatible with FreeType fonts, so you can use any fonts in the freefont folder.
 
 ## Text on the Background
 ~~~{.cpp}
@@ -67,7 +67,7 @@ int main() {
 
 ~~~
 
-`drawText()` and `Text()` create a text item. They takes in these parameters:
+`drawText()` and `Text()` create a text item. They take in these parameters:
 
 * The x-coordinate of the Text's center location(`0`)
 * The y-coordinate of the Text's center location(`0`)
@@ -140,7 +140,7 @@ The alpha value determines whether or not the image should be transparent. We wi
 
 ## Putting Text and Images together
 
-Let's look at an example where we first draw an image and then draw text on top of it. You can get pictures from the `pics` folder located in the `assets` folder which is located in the clone TSGL directory. TSGL handles `.jpg`, `.png`, and `.bmp` picture files perfectly fine. Copy over whatever picture file you would like to draw text on (either in your project folder) and then pass the full file name into the file name parameter for `Image()`.
+Let's look at an example where we first draw an image and then draw text on top of it. You can get pictures from the `pics` folder located in the `assets` folder which is located in the cloned TSGL directory. TSGL handles `.jpg`, `.png`, and `.bmp` picture files perfectly fine. Copy over whatever picture file you would like to draw text on (either in your project folder) and then pass the full file name into the file name parameter for `Image()`.
 
 ~~~{.cpp}
 #include <tsgl.h>
@@ -151,7 +151,7 @@ int main() {
 
     c.start();
 
-    Image img(0, 0, 0, "background.png", c.getWindowWidth(), c.getWindowHeight(), 0, 0, 0, 1.0f);
+    Image img(0, 0, 0, "background.jpg", c.getWindowWidth(), c.getWindowHeight(), 0, 0, 0, 1.0f);
     Text hello(0, 0, 0, L"Hello World!", FONT, 50, 0, 0, 0, BLACK);
 
     c.add(&img);
@@ -161,7 +161,7 @@ int main() {
 }
 
 ~~~
-c.getWindowWidth(), c.getWindowHeight() set the background to the size of the canvas.
+c.getWindowWidth() and c.getWindowHeight() set the image size to the size of the canvas.
 For the purposes of this tutorial, we used `background.jpg`.
 
 Recompile and run. The image should now appear and the text "Hello, World!" should be drawn on top of it.
