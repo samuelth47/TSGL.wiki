@@ -198,6 +198,9 @@ Recompile and run. The graph of the ```Cotangent``` function should be drawn and
 
 We didn't see it being drawn though...
 
+
+*** 
+
 That's because we omitted a second parameter, which is the length of time that we should have the main thread sleep for so that it can be in sync with the Canvas.
 
 Omitting this parameter just draws the entire function “instantly" and so therefore, we can't see it.
