@@ -27,4 +27,4 @@
 
 ## Tutorial 3D
 
-* [Using 3D Aspects](https://github.com/samuelth47/TSGL/wiki/Using-3D-Aspects)
+* [Using 3D Aspects](https://github.com/samuelth47/TSGL/wiki/3D-Aspects)
