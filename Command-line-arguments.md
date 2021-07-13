@@ -44,6 +44,8 @@ int main(int argc, char * argv[]) {
 }
 ~~~
 
+<img src="https://github.com/samuelth47/TSGL/blob/fix-api/wiki_media/Tutorial9_Command1.png"/>
+
 Notice how we add parameters to the main method? This is the standard way to receive arguments from the command-line. The ```argc``` parameter is the number of arguments passed and the ```argv``` parameter is the array containing the arguments (with ```argv[0]``` being the name of the program). 
 
 Here's a way to get the arguments passed from the command-line and into the code:
@@ -59,6 +61,8 @@ int main(int argc, char * argv[]) {
   c.wait();
 }
 ~~~
+
+<img src="https://github.com/samuelth47/TSGL/blob/fix-api/wiki_media/Tutorial9_Command2.png"/>
 
 Since the types of elements in ```argv``` are char pointers, we need to convert them into integers in order for this example to use them as the width and the height of the Canvas.
 
@@ -88,7 +92,7 @@ using namespace tsgl;
 int main(int argc, char * argv[]) {
   int width = (argc > 1) ? atoi(argv[1]) : 500; // Checks for command-line arguments
   int height = (argc > 2) ? atoi(argv[2]) : 500;
-  Canvas c(0, 0, width, height, "Command-line Example", GRAY, nullptr, FRAME);  //Pass them as parameters
+  Canvas c(0, 0, width, height, "Command-line Example", GRAY, nullptr, FRAME);  // Pass them as parameters
   c.start();
   c.wait();
 }
