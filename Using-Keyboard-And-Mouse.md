@@ -15,7 +15,7 @@ Well, TSGL makes it fairly easy.
 using namespace tsgl;
 
 int main() {
-  Canvas c(0, 0, 500, 500, "I/O Example");
+  Canvas c(0, 0, 500, 500, "I/O Example", WHITE);
   c.start();
   c.wait();
 }
@@ -51,7 +51,7 @@ Let's look at an example to make it clear:
 using namespace tsgl;
 
 int main() {
-  Canvas c(0, 0, 500, 500, "I/O Example");
+  Canvas c(0, 0, 500, 500, "I/O Example", WHITE);
   c.start();
   
   // This variable is in the scope of the Lambda function.
@@ -126,9 +126,9 @@ In the animation loop shown below, if ```leftMouseButtonPressed``` has been set 
 using namespace tsgl;
 
 int main() {
-  Canvas c(0, 0, 500, 500, "I/O Example");
+  Canvas c(0, 0, 500, 500, "I/O Example", WHITE);
   c.start();
-  c.setBackgroundColor(WHITE);
+  
   //This variable is in the scope of the Lambda function.
   //It can be passed in.
   bool leftMouseButtonPressed = false;
@@ -150,15 +150,15 @@ int main() {
                 );
 
   //Drawing loop
-  Rectangle rec(25, 250, 40, 30, RED);
-  Circle circle(0, 0, 20, BLACK);
+  Rectangle rec(0, 0, 0, 100, 200, 0, 0, 0, RED);
+  Circle circle(0, 150, 0, 20, 0, 0, 0, BLACK);
   c.add( &rec ); c.add( &circle );
   while(c.isOpen()) {
     c.sleep();
-    int x = c.getMouseX(), y = c.getMouseY();  //Store the x and y-coordinates of the mouse
+    int x = c.getMouseX(), y = c.getMouseY(), z = 1;  //Store the x and y-coordinates of the mouse
     if(leftMouseButtonPressed) {
       rec.setColor(GREEN);
-      circle.setCenter(x, y);
+      circle.setCenter(x, y, z);
     } else {
       rec.setColor(RED);
     }
@@ -170,6 +170,8 @@ int main() {
 Recompile and run the code. Now, click on the left mouse button while the mouse is on the screen. The black, filled-in circle should appear below your mouse cursor!
 
 You can even hold down the left mouse button and drag the mouse over the screen and the black circle will follow your mouse!
+
+<img src="https://github.com/samuelth47/TSGL/blob/fix-api/wiki_media/Tutorial8_Animation2.gif" width=500 height=500/>
 
 How about an example using the ```bindToScroll()``` method instead?
 
