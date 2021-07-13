@@ -289,7 +289,7 @@ We are then passing the third argument, the number of threads to use, into ```om
 
 Before continuing, note that we did not use an animation loop because our ```drawTutorial()``` function is not animating anything — it is just creating an inanimate drawing on the Canvas.  We only need to use animation loops when we are animating something.
 
-Compile and run the program, passing these command-line arguments: 700, 700, 10. There should now be 10 differently colored sections of the Canvas! (It took 1.226054 seconds to color the 10 different sections on our machine!)
+Compile and run the program, passing these command-line arguments: 600, 600, 10. There should now be 10 differently colored sections of the Canvas! (It took 1.059763 seconds to color the 10 different sections on our machine!)
 
 <img src="https://github.com/samuelth47/TSGL/blob/fix-api/wiki_media/Tutorial10_Animation4.gif" width=500 height=500/>
 
