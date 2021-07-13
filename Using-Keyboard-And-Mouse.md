@@ -6,12 +6,9 @@ You may be asking us, "Is that done using magic??”
 
 Well, TSGL makes it fairly easy.
 
-***Linux/Mac users:*** Follow the steps from the previous tutorials. Name the folder "Tutorial7" and the file "interaction.cpp". Replace "program" in the "TARGET" line of the Makefile with "interaction".
+***Linux/Mac/WSL/Cygwin users:*** Follow the steps from the previous tutorials. Name the folder "Tutorial7" and the file "interaction.cpp". Replace "program" in the "TARGET" line of the Makefile with "interaction".
 
-***Windows users:*** Follow the steps from the previous tutorials. Name the Solution folder "Tutorial7" and the Visual Studio project "Interactive". After adding the Property sheet, name the .cpp file "interaction.cpp".
-Let's begin by creating and initializing a Canvas object:
-
-***All three platforms:*** Follow the steps in the [[Building Programs]] page on how to compile and run the program (Linux/Mac users, this is a single-file program).
+***All platforms:*** Follow the steps in the [[Building Programs]] page on how to compile and run the program (this is a single-file program).
 
 ~~~{.cpp}
 #include <tsgl.h>
@@ -56,29 +53,29 @@ using namespace tsgl;
 int main() {
   Canvas c(0, 0, 500, 500, "I/O Example");
   c.start();
-  c.setBackgroundColor(WHITE);
-  //This variable is in the scope of the Lambda function.
-  //It can be passed in.
+  
+  // This variable is in the scope of the Lambda function.
+  // It can be passed in.
   bool leftMouseButtonPressed = false;
 
-  //Bind the left mouse button so that when it's pressed
-  //the boolean is set to true.
+  // Bind the left mouse button so that when it's pressed
+  // the boolean is set to true.
   c.bindToButton(TSGL_MOUSE_LEFT, TSGL_PRESS,
                     [&leftMouseButtonPressed]() {
                           leftMouseButtonPressed = true;
                     }
                 );
 
-  //Bind the left mouse button again so that when it's released
-  //the boolean is set to false.
+  // Bind the left mouse button again so that when it's released
+  // the boolean is set to false.
   c.bindToButton(TSGL_MOUSE_LEFT, TSGL_RELEASE,
                     [&leftMouseButtonPressed]() {
                           leftMouseButtonPressed = false;
                     }
                 );
 
-  //Drawing loop
-  Rectangle rec(25, 250, 40, 30, RED);
+  // Drawing loop
+  Rectangle rec(0, 0, 0, 100, 200, 0, 0, 0, RED); 
   c.add( &rec );
   while(c.isOpen()) {
     c.sleep();
@@ -93,6 +90,8 @@ int main() {
 ~~~
 
 Recompile and run. A rectangle should appear in red on the screen. Click the screen with the left mouse button. The color of the rectangle should change to green.
+
+<img src="https://github.com/samuelth47/TSGL/blob/fix-api/wiki_media/Tutorial8_Animation1.gif" width=500 height=500/>
 
 The ```bindToButton()``` method takes in three parameters:
 * A key or button to bind to (e.g. ```TSGL_A``` for the 'A' key).
