@@ -1,10 +1,8 @@
 End of the line, folks!
 
-***Linux/Mac users:*** Follow the steps from the previous tutorials. Name the folder "Tutorial9" and the file "thread.cpp". Replace "program" in the "TARGET" line of the Makefile with "thread".
+***Linux/Mac/WSL/Cygwin users:*** Follow the steps from the previous tutorials. Name the folder "Tutorial10" and the file "thread.cpp". Replace "program" in the "TARGET" line of the Makefile with "thread".
 
-***Windows users:*** Follow the steps from the previous tutorials. Name the Solution folder "Tutorial9" and the Visual Studio project "Threads". After adding the Property sheet, name the .cpp file "thread.cpp".
-
-***All three platforms:*** Follow the steps in the [[Building Programs]] page on how to compile and run the program (Linux/Mac users, this is a single-file program).
+***All platforms:*** Follow the steps in the [[Building Programs]] page on how to compile and run the program (this is a single-file program).
 
 We've seen how TSGL draws shapes, handles colors, text, I/O events, and command-line arguments.
 
@@ -21,18 +19,18 @@ Simple. Let's first write some skeleton code:
 using namespace tsgl;
 
 int main() {
-  RasterCanvas c(100, 100, 500, 500, "Threading", FRAME);
+  Canvas c(0, 0, 500, 500, "Threading", GRAY, nullptr, FRAME);
   c.start();
   c.wait();
 }
 
 ~~~
 
-Compile and run. A black screen should appear.
+Compile and run. A gray screen should appear.
 
 When your program includes the header file ```tsgl.h```, it also includes the header file (```omp.h```) needed in order to use OpenMP library functions such as ```omp_get_num_threads()``` and ```omp_get_thread_num()``` (which gets the number of threads spawned and the id number of a thread, respectively). It also allows us to utilize the ```#pragma omp``` directive, which enables us to write blocks of code that should be executed in parallel.
 
-We're going to use the RasterCanvas because we'll be drawing points.
+We're going to use the Canvas in another function that we create.
 
 Now, we've seen drawing loops in the tutorial, [[Animation Loops]], but we aren't going to be adding one to this code. Instead, we are going to do something a little differently:
 
@@ -40,57 +38,60 @@ Now, we've seen drawing loops in the tutorial, [[Animation Loops]], but we aren'
 #include <tsgl.h>
 using namespace tsgl;
 
-void drawTutorial(RasterCanvas & can) {
-
+void drawTutorial(Canvas & c) {
+  double startTime = omp_get_wtime();
+  printf("\nTime to color pixels: %f\n", omp_get_wtime() - startTime);
+  c.wait();
 }
 
 int main() {
-  RasterCanvas c(100, 100, 500, 500, "Threading", FRAME);
+  Canvas c(0, 0, 500, 500, "Threading", GRAY, nullptr, FRAME);
   c.start();
 
-  double startTime = omp_get_wtime();
   drawTutorial(c);
 
-  printf("\nTime to color pixels: %f\n", omp_get_wtime() - startTime);
-  c.wait();
+  c.close();
 }
 
 ~~~
 
 Let us explain what we did differently. We added a function stub ( ```drawTutorial()``` ) that takes in a reference to a Canvas object. We also added timing statements: ```double startTime = omp_get_wtime();```, ```printf("\nTime to color pixels: %f\n", omp_get_wtime() - startTime);```. These statements will keep track of how long our drawing took when we call our ```drawTutorial()``` function.
 
-Next, let's define the function so that it actually draws something onto the passed Canvas:
+Next, let's define the function so that it actually draws something onto the passed Canvas. Note that we create a Background pointer bgp from Canvas c and call the function drawPixel.
 
 ~~~{.cpp}
 #include <tsgl.h>
 using namespace tsgl;
 
-void drawTutorial(RasterCanvas & can) {
-   ColorFloat color = RED;
-   for(unsigned i = 0; i < can.getWindowWidth(); i++) {
-      can.sleep();
-      for(unsigned j = 0; j < can.getWindowHeight(); j++) {
-         can.drawPoint(i, j, color);
-      }
-   }
+void drawTutorial(Canvas & c) {
+  double startTime = omp_get_wtime();
+  Background *bgp = c.getBackground();
+  ColorFloat color = RED;
+  for(int i = -c.getWindowWidth() / 2; i < c.getWindowWidth() / 2; i++) {
+    c.sleep();
+    for(int j = -c.getWindowHeight() / 2; j < c.getWindowHeight() / 2; j++) {
+      bgp->drawPixel(i, j, color);
+    }
+  }
+  printf("\nTime to color pixels: %f\n", omp_get_wtime() - startTime);
 }
 
 int main() {
-  RasterCanvas c(100, 100, 500, 500, "Threading", FRAME);
+  Canvas c(0, 0, 500, 500, "Threading", GRAY, nullptr, FRAME / 2);
   c.start();
 
-  double startTime = omp_get_wtime();
   drawTutorial(c);
 
-  printf("\nTime to color pixels: %f\n", omp_get_wtime() - startTime);
   c.wait();
 }
 
 ~~~
 
-Re-compile and run. The screen should now be red. It took 8.319619 seconds to color all of the pixels on our machine. (Note that we are using the ```can.sleep()``` call to slow the computation down, so that you can see the main thread coloring the pixels.)
+Re-compile and run. The screen should become red from left to right until it hits the WindowWidth. It took 8.384696 seconds for the square to fill the screen on our machine. (Note that we are using the ```can.sleep()``` call to slow the computation down, so that you can see the main thread coloring the pixels.)
 
-The main function passes our created RasterCanvas, ```c```, to the ```drawTutorial()``` function. That function colors each pixel of its ```can``` parameter red, and since ```can``` is a reference parameter for our argument ```c```, this colors each pixel of ```c``` red.
+<img src="https://github.com/samuelth47/TSGL/blob/fix-api/wiki_media/Tutorial10_Animation1.gif" width=500 height=500/>
+
+The main function passes our created Canvas, ```c```, to the ```drawTutorial()``` function. That function colors each pixel red.
 
 So where do threads come in?
 
@@ -100,50 +101,51 @@ As it stands, we just have the main thread creating and initializing a Canvas ob
 #include <tsgl.h>
 using namespace tsgl;
 
-void drawTutorial(RasterCanvas & can) {
-   ColorFloat color = RED;
-   #pragma omp parallel
-   {
-     #pragma omp for
-     for(unsigned i = 0; i < can.getWindowWidth(); i++) {
-        can.sleep();
-        for(unsigned j = 0; j < can.getWindowHeight(); j++) {
-           can.drawPoint(i, j, color);
-        }
-     }
-   }
+void drawTutorial(Canvas & c) {
+  double startTime = omp_get_wtime();
+  Background *bgp = c.getBackground();
+  ColorFloat color = RED;
+  #pragma omp parallel
+  {
+    #pragma omp for
+    for(int i = -c.getWindowWidth() / 2; i < c.getWindowWidth() / 2; i++) {
+      c.sleep();
+      for(int j = -c.getWindowHeight() / 2; j < c.getWindowHeight() / 2; j++) {
+        bgp->drawPixel(i, j, color);
+      }
+    }
+  }
+  printf("\nTime to color pixels: %f\n", omp_get_wtime() - startTime);
 }
 
 int main() {
-  omp_set_num_threads(4);  //Set the number of threads to use
-  RasterCanvas c(100, 100, 500, 500, "Threading", FRAME);
+  omp_set_num_threads(4);  // Set the number of threads to use
+  Canvas c(0, 0, 500, 500, "Threading", GRAY, nullptr, FRAME);
   c.start();
 
-  double startTime = omp_get_wtime();
   drawTutorial(c);
 
-  printf("\nTime to color pixels: %f\n", omp_get_wtime() - startTime);
   c.wait();
 }
-
 ~~~
 
-Re-compile and run. The screen should still be red. It took 2.080817 seconds to color all of the pixels with four threads (about 1/4 of the original time) on our machine.
+Re-compile and run. The screen should still be red from left to right. It took 2.134641 seconds to color all of the pixels with four threads (about 1/4 of the original time) on our machine.
+
+<img src="https://github.com/samuelth47/TSGL/blob/fix-api/wiki_media/Tutorial10_Animation2.gif" width=500 height=500/>
 
 Let's take a look at the parallel block:
 
 ~~~{.cpp}
-   ColorFloat color = RED;
-   #pragma omp parallel
-   {
-     #pragma omp for
-     for(unsigned i = 0; i < can.getWindowWidth(); i++) {
-        can.sleep();
-        for(unsigned j = 0; j < can.getWindowHeight(); j++) {
-           can.drawPoint(i, j, color);
-        }
-     }
-   }
+#pragma omp parallel
+{
+  #pragma omp for
+  for(int i = -c.getWindowWidth() / 2; i < c.getWindowWidth() / 2; i++) {
+    c.sleep();
+    for(int j = -c.getWindowHeight() / 2; j < c.getWindowHeight() / 2; j++) {
+      bgp->drawPixel(i, j, color);
+    }
+  }
+}
 ~~~
 
 ```color``` is set to ```RED```, and a parallel block is made with ```4``` threads (see the ```omp_set_num_threads()``` function in the main method before we create a Canvas).
@@ -160,64 +162,69 @@ Let's add some more code to better visualize this:
 #include <tsgl.h>
 using namespace tsgl;
 
-void drawTutorial(RasterCanvas & can) {
-  //Parallel block
+void drawTutorial(Canvas & c) {
+  double startTime = omp_get_wtime();
+  Background *bgp = c.getBackground();
+  // Parallel block
   #pragma omp parallel
   {
-    //Current thread id & number of threads
+    // Current thread id & number of threads
     float tid = omp_get_thread_num();
 
-    //Give it a color
+    // Give it a color
     ColorFloat color = Colors::highContrastColor(tid);
 
-    //Color the pixels
+    // Color the pixels
     #pragma omp for
-    for(unsigned i = 0; i < can.getWindowWidth(); i++) {
-        can.sleep();
-        for(unsigned j = 0; j < can.getWindowHeight(); j++) {
-            can.drawPoint(i, j, color);
-          }
+    for(int i = -c.getWindowWidth() / 2; i < c.getWindowWidth() / 2; i++) {
+      c.sleep();
+      for(int j = -c.getWindowHeight() / 2; j < c.getWindowHeight() / 2; j++) {
+        bgp->drawPixel(i, j, color);
+      }
     }
   }
+  printf("\nTime to color pixels: %f\n", omp_get_wtime() - startTime);
 }
 
 int main() {
-  omp_set_num_threads(4);  //Set the number of threads to use
-  RasterCanvas c(100, 100, 500, 500, "Threading", FRAME);
+  omp_set_num_threads(4);  // Set the number of threads to use
+  Canvas c(0, 0, 500, 500, "Threading", GRAY, nullptr, FRAME);
   c.start();
 
-  double startTime = omp_get_wtime();
   drawTutorial(c);
 
-  printf("\nTime to color pixels: %f\n", omp_get_wtime() - startTime);
   c.wait();
 }
-
 ~~~
-Recompile and run. There should now be four differently colored sections! (It took 2.079545 seconds to color the the screen four different colors on our machine!)
+Recompile and run. There should now be four differently colored sections! (It took 2.139812 seconds to color the the screen four different colors on our machine!)
+
+<img src="https://github.com/samuelth47/TSGL/blob/fix-api/wiki_media/Tutorial10_Animation3.gif" width=500 height=500/>
 
 Since the changes were made only to ```drawTutorial()```, let's take a closer look at that function:
 
 ~~~{.cpp}
-void drawTutorial(RasterCanvas & can) {
-  //Parallel block
+void drawTutorial(Canvas & c) {
+  double startTime = omp_get_wtime();
+  Background *bgp = c.getBackground();
+  // Parallel block
   #pragma omp parallel
   {
-    //Current thread id & number of threads
+    // Current thread id & number of threads
     float tid = omp_get_thread_num();
 
-    //Give it a color
+    // Give it a color
     ColorFloat color = Colors::highContrastColor(tid);
 
-    //Color the pixels
+    // Color the pixels
     #pragma omp for
-    for(unsigned i = 0; i < can.getWindowWidth(); i++) {
-        can.sleep();
-        for(unsigned j = 0; j < can.getWindowHeight(); j++) {
-            can.drawPoint(i, j, color);
-          }
+    for(int i = -c.getWindowWidth() / 2; i < c.getWindowWidth() / 2; i++) {
+      c.sleep();
+      for(int j = -c.getWindowHeight() / 2; j < c.getWindowHeight() / 2; j++) {
+        bgp->drawPixel(i, j, color);
+      }
     }
   }
+  printf("\nTime to color pixels: %f\n", omp_get_wtime() - startTime);
 }
 ~~~
 
@@ -229,48 +236,48 @@ Next, let's add support for command-line arguments so that we can control the nu
 #include <tsgl.h>
 using namespace tsgl;
 
-void drawTutorial(RasterCanvas & can) {
-  //Parallel block
+void drawTutorial(Canvas & c) {
+  double startTime = omp_get_wtime();
+  Background *bgp = c.getBackground();
+  // Parallel block
   #pragma omp parallel
   {
-    //Current thread id & number of threads
+    // Current thread id & number of threads
     float tid = omp_get_thread_num();
 
-    //Give it a color
+    // Give it a color
     ColorFloat color = Colors::highContrastColor(tid);
 
-    //Color the pixels
+    // Color the pixels
     #pragma omp for
-    for(unsigned i = 0; i < can.getWindowWidth(); i++) {
-        can.sleep();
-        for(unsigned j = 0; j < can.getWindowHeight(); j++) {
-            can.drawPoint(i, j, color);
-          }
+    for(int i = -c.getWindowWidth() / 2; i < c.getWindowWidth() / 2; i++) {
+      c.sleep();
+      for(int j = -c.getWindowHeight() / 2; j < c.getWindowHeight() / 2; j++) {
+        bgp->drawPixel(i, j, color);
+      }
     }
   }
+  printf("\nTime to color pixels: %f\n", omp_get_wtime() - startTime);
 }
 
-//Adding command-line argument support...
-int main(int argc, char * argv[]) {
-  int width = (argc > 1) ? atoi(argv[1]) : 700;
-  int height = (argc > 2) ? atoi(argv[2]) : 800;
+int main(int argc, char* argv[]) {
+  int width = (argc > 1) ? atoi(argv[1]) : 500;
+  int height = (argc > 2) ? atoi(argv[2]) : 500;
   if(width <= 0 || height <= 0) {
-    width = height = 900;
+    width = height = 500;
   }
-  //Threads...
+  // Threads...
   int threads = (argc > 3) ? atoi(argv[3]) : omp_get_num_procs();
   if(threads <= 0) {
-    //omp_get_num_procs() gets the number of available processors on your system
+    // omp_get_num_procs() gets the number of available processors on your system
     threads = omp_get_num_procs();
   }
-  omp_set_num_threads(threads); //Use the number of threads passed via command-line
-  RasterCanvas c(100, 100, width, height, "Threading", FRAME);
+  omp_set_num_threads(threads);  // Set the number of threads to use
+  Canvas c(0, 0, width, height, "Threading", GRAY, nullptr, FRAME);
   c.start();
 
-  double startTime = omp_get_wtime();
   drawTutorial(c);
 
-  printf("\nTime to color pixels: %f\n", omp_get_wtime() - startTime);
   c.wait();
 }
 
@@ -282,7 +289,9 @@ We are then passing the third argument, the number of threads to use, into ```om
 
 Before continuing, note that we did not use an animation loop because our ```drawTutorial()``` function is not animating anything — it is just creating an inanimate drawing on the Canvas.  We only need to use animation loops when we are animating something.
 
-Compile and run the program, passing these command-line arguments: 700, 700, 10. There should now be 10 differently colored sections of the Canvas! (It took 0.830523 seconds to color the 10 different sections on our machine!)
+Compile and run the program, passing these command-line arguments: 700, 700, 10. There should now be 10 differently colored sections of the Canvas! (It took 1.226054 seconds to color the 10 different sections on our machine!)
+
+<img src="https://github.com/samuelth47/TSGL/blob/fix-api/wiki_media/Tutorial10_Animation4.gif" width=500 height=500/>
 
 Since we used 10 threads, the time should be about 1/10 of the original time. Using n threads, it should take about 1/n seconds of the original time (with one thread) to draw, provided (a) we have enough work for the threads to do, (b) the work of each thread is independent of the others, and (c) there are enough cores available for them to run independently.
 
