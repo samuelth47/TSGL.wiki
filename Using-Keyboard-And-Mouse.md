@@ -6,7 +6,7 @@ You may be asking us, "Is that done using magic??”
 
 Well, TSGL makes it fairly easy.
 
-***Linux/Mac/WSL/Cygwin users:*** Follow the steps from the previous tutorials. Name the folder "Tutorial7" and the file "interaction.cpp". Replace "program" in the "TARGET" line of the Makefile with "interaction".
+***Linux/Mac/WSL/Cygwin users:*** Follow the steps from the previous tutorials. Name the folder "Tutorial8" and the file "interaction.cpp". Replace "program" in the "TARGET" line of the Makefile with "interaction".
 
 ***All platforms:*** Follow the steps in the [[Building Programs]] page on how to compile and run the program (this is a single-file program).
 
