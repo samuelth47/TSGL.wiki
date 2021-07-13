@@ -10,7 +10,7 @@ Its a subclass of the Canvas class and so inherits and overrides many of the Can
 
 This type of Canvas has an adjustable Cartesian coordinate system. What that means is that instead of the point ```(0, 0)``` being in the top-left corner of the screen like in the standard Canvas, you can now specify where you want the center to be. 
 
-***Linux/Mac/WSL/Cygwin users:*** Follow the steps from the previous tutorials. See the video on multi file programs in [Building Programs](https://github.com/Calvin-CS/TSGL/wiki/Building-Programs) page. Name the folder "Tutorial6" and the file "cartesian.cpp". Replace "program" in the "TARGET" line of the Makefile with "cartesian".
+***Linux/Mac/WSL/Cygwin users:*** Follow the steps from the previous tutorials. See the video on multi file programs in [Building Programs](https://github.com/Calvin-CS/TSGL/wiki/Building-Programs) page. Name the folder "Tutorial7" and the file "cartesian.cpp". Replace "program" in the "TARGET" line of the Makefile with "cartesian".
 
 ***All platforms:*** Follow the steps in the [[Building Programs]] page on how to compile and run the program (This is a multi-file program). 
 
