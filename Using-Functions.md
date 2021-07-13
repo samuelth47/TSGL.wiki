@@ -10,11 +10,9 @@ Its a subclass of the Canvas class and so inherits and overrides many of the Can
 
 This type of Canvas has an adjustable Cartesian coordinate system. What that means is that instead of the point ```(0, 0)``` being in the top-left corner of the screen like in the standard Canvas, you can now specify where you want the center to be. 
 
-***Linux/Mac users:*** Follow the steps from the previous tutorials. See the video on multi file programs in [Building Programs](https://github.com/Calvin-CS/TSGL/wiki/Building-Programs) page. Name the folder "Tutorial6" and the file "cartesian.cpp". Replace "program" in the "TARGET" line of the Makefile with "cartesian".
+***Linux/Mac/WSL/Cygwin users:*** Follow the steps from the previous tutorials. See the video on multi file programs in [Building Programs](https://github.com/Calvin-CS/TSGL/wiki/Building-Programs) page. Name the folder "Tutorial6" and the file "cartesian.cpp". Replace "program" in the "TARGET" line of the Makefile with "cartesian".
 
-***Windows users:*** Follow the steps from the previous tutorials. Name the Solution folder "Tutorial6" and the Visual Studio project "Cartesian". After adding the Property sheet, name the .cpp file "cartesian.cpp".
-
-***All three platforms:*** Follow the steps in the [[Building Programs]] page on how to compile and run the program (Linux/Mac users, this is a multi-file program). 
+***All platforms:*** Follow the steps in the [[Building Programs]] page on how to compile and run the program (This is a multi-file program). 
 
 Let's start with a simple example:
 
@@ -23,9 +21,9 @@ Let's start with a simple example:
 using namespace tsgl;
 
 int main() {
-  CartesianCanvas c(0, 0, 500, 500, -5.0, -5.0, 5.0, 50.0, "Cartesian Example");
-  c.start();
-  c.wait();
+    CartesianCanvas c(0, 0, 500, 500, -5.0, -5.0, 5.0, 50.0, "Cartesian Example");
+    c.start();
+    c.wait();
 }
 ~~~
 
@@ -40,9 +38,9 @@ If we wanted to instead center the CartesianCanvas somewhere else, all we would 
 using namespace tsgl;
 
 int main() {
-  CartesianCanvas c(300, 400, 500, 500, -5.0, -5.0, 5.0, 50.0, "Cartesian Example");
-  c.start();
-  c.wait();
+    CartesianCanvas c(300, 400, 500, 500, -5.0, -5.0, 5.0, 50.0, "Cartesian Example");
+    c.start();
+    c.wait();
 }
 ~~~
 
@@ -58,40 +56,43 @@ As mentioned before, the CartesianCanvas handles colors, shapes, and drawing loo
 
 Now, how can we graph mathematical functions?
 
-Well, let's first tell the CartesianCanvas to draw axes:
+Well, let's first tell the CartesianCanvas to create CartesianBackground and draw axes :
 
 ~~~{.cpp}
 #include <tsgl.h>
 using namespace tsgl;
 
 int main() {
-  CartesianCanvas c(0, 0, 500, 500, -5, -5, 5, 50, "Cartesian Example");
-  c.start();
-  c.setBackgroundColor(WHITE);  //Set the color to white to see the axes better
-  c.drawAxes(0.0, 0.0, 1.0, 5.0);
-  c.wait();
+    CartesianCanvas c(0, 0, 500, 500, -5, -5, 5, 50, "Cartesian Example", WHITE);
+    CartesianBackground *cbg = c.getBackground();
+
+    c.start();
+
+    cbg -> drawAxes(0.0,0.0,1.0,5.0);
+
+    c.wait();
 }
 ~~~
 
-Recompile and run. The screen should pop up with a white background and axes drawn.
+Recompile and run. The screen should pop up with a white background and axes drawn like this:
+
+<img src="https://github.com/samuelth47/TSGL/blob/fix-api/wiki_media/Tutorial7_axes.jpg" width="350" height="350">
 
 The ```drawAxes()``` method takes in these parameters:
-* x-coordinate of the center of the CartesianCanvas (```0.0```).
-* y-coordinate of the center of the CartesianCanvas (```0.0```).
-* The spacing between the tick marks along the x-axis (```1.0```).
-* The spacing between the tick marks along the y-axis (```5.0```).
+* The horizontal location of the y-axis line (```0.0```).
+* The vertical location of the x-axis line (```0.0```).
+* The distance between marks on the x-axis (```1.0```).
+* The distance between marks on the y-axis (```5.0```).
 
 Now, let's graph a function!
 
 Wait...how do we do that?
 
-It's rather simple really. TSGL comes with a built in ```Function``` class, and CartesianCanvas has a ```drawFunction()``` method that draws the graph of a given ```Function``` ***OR*** any subclass of ```Function```.
+It's rather simple really. TSGL comes with a built in ```Function``` class, and CartesianBackground has a ```drawFunction()``` method that draws the graph of a given ```Function``` ***OR*** any subclass of ```Function```.
 
 Before we continue, let us say a few notes that are platform dependent:
 
-***Linux/Mac users:*** Create two new files: Cotangent.h and Cotangent.cpp. 
-
-***Windows users:*** Add a Cotangent.cpp and Cotangent.h file to your project. 
+***Linux/Mac/WSL/Cygwin users:*** Create two new files: Cotangent.h and Cotangent.cpp. 
 
 To draw a specific mathematical function, we must define it as a subclass of the ```Function``` class:
 
@@ -151,11 +152,14 @@ Continuing forward, let's add a change to our cartesian.cpp file:
                        //As well as the using namespace tsgl directive
 
 int main() {
-  CartesianCanvas c(0, 0, 500, 500, -5, -5, 5, 50, "Cartesian Example");
-  c.start();
-  c.setBackgroundColor(WHITE); //Set the color to white to see the axes better
-  c.drawAxes(0.0, 0.0, 1.0, 5.0);
-  c.wait();
+    CartesianCanvas c(0, 0, 500, 500, -5, -5, 5, 50, "Cartesian Example", WHITE);
+    CartesianBackground *cbg = c.getBackground();
+
+    c.start();
+
+    cbg -> drawAxes(0.0,0.0,1.0,5.0);
+
+    c.wait();
 }
 ~~~
 
@@ -169,21 +173,28 @@ To do so, simply create an instance of the ```Cotangent``` class and then pass i
 
 //Main program
 int main() {
-  CartesianCanvas c(0, 0, 500, 500, -5, -5, 5, 50, "Cartesian Example");
-  c.start();
-  c.setBackgroundColor(WHITE);  //Set the color to white to see the axes better
-  c.drawAxes(0.0, 0.0, 1.0, 5.0);
-  Cotangent cot;  //Create an instance of the Cotangent class
-  //Drawing loop
-  while(c.isOpen()) {
-    c.sleep();
-    c.drawFunction(cot); //Draw it onto the CartesianCanvas
-  }
-  c.wait();
+
+    CartesianCanvas c(0, 0, 500, 500, -5, -5, 5, 50, "Cartesian Example", WHITE);
+    CartesianBackground *cbg = c.getBackground();
+
+    c.start();
+
+    cbg -> drawAxes(0.0,0.0,1.0,5.0);
+
+    Cotangent cot;   //Create an instance of the Cotangent class
+
+    while(c.isOpen()){
+        c.sleep();
+        cbg -> drawFunction(cot);   //Draw it onto the CartesianBackground
+    }
+
+    c.wait();
 }
 ~~~
 
-Recompile and run. The graph of the ```Cotangent``` function should be drawn!
+Recompile and run. The graph of the ```Cotangent``` function should be drawn and look like this:
+
+<img src="https://github.com/samuelth47/TSGL/blob/fix-api/wiki_media/Tutorial7_cotangent.jpg" width="400" height="400">
 
 We didn't see it being drawn though...
 
