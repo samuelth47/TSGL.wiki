@@ -182,33 +182,35 @@ Let's take a look:
 using namespace tsgl;
 
 int main() {
-  Canvas c(0, 0, 500, 500, "I/O Example");
+  Canvas c(0, 0, 500, 500, "I/O Example", WHITE);
   c.start();
-  c.setBackgroundColor(WHITE);
-  //These variables are in the scope of the Lambda function.
-  //They can be passed in.
-  int circleX = 250, circleY = 250;
+
+  // These variables are in the scope of the Lambda function.
+  // They can be passed in.
+  int circleX = 0, circleY = 0, circleZ = 0;
 
   c.bindToScroll([&circleY](double dx, double dy) {
-    if(dy == 1.0) { //If you move the scroll wheel down...
-      circleY -= 50;  //Decrement the circle's y-coordinate.
-    } else { //Else...
-      circleY += 50;  //Increment the coordinate.
+    if(dy == 1.0) { // If you move the scroll wheel down...
+      circleY += 50;  // Incement the circle's y-coordinate.
+    } else { // Else...
+      circleY -= 50;  // Decrement the coordinate.
     }
   });
 
-  //Drawing loop
-  Circle circle(circleX, circleY, 50);
+  // Drawing loop
+  Circle circle(circleX, circleY, 0, 50, 0, 0, 0, BLACK);
   c.add( &circle );
   while(c.isOpen()) {
     c.sleep();
-    circle.setCenter(circleX, circleY);
+    circle.setCenter(circleX, circleY, circleZ);
   }
   c.wait();
 }
 ~~~
 
 Recompile and run. A black circle should appear on the screen. Scroll up to make the circle go up, scroll down to make the circle go down.
+
+<img src="https://github.com/samuelth47/TSGL/blob/fix-api/wiki_media/Tutorial8_Animation3.gif" width=500 height=500/>
 
 Allow us to explain this example.
 
