@@ -12,7 +12,7 @@
 * [TSGL API](https://samuelth47.github.io/TSGL/)
 * [Building Programs](https://github.com/samuelth47/TSGL/wiki/Building-Programs)
 
-## Tutorials 2.0
+## Tutorial 2D
 
 * [Using Background](https://github.com/samuelth47/TSGL/wiki/Using-Background)
 * [Using Canvas](https://github.com/samuelth47/TSGL/wiki/Using-Canvas)
