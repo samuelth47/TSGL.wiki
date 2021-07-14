@@ -2,7 +2,7 @@ Now that you are done with 2D, let us look into 3D!
 
 ***Linux/Mac/WSL/Cygwin users***: Start off by creating a folder and name it "Tutorial11". Create a file inside of Tutorial11 and name it "cube.cpp". Then, navigate to the cloned TSGL folder and into the genericMakefile folder. Copy the Makefile into Tutorial11 and change the "TARGET" line so that "program" is now "cube".
 
-***All platforms:*** Follow the steps in the [[Building Programs]] page on how to compile and run the program (This is a single-file program).
+***All platforms:*** Follow the steps in the [[Building Programs]] page on how to compile and run the program (this is a single-file program).
 
 <img src="https://github.com/samuelth47/TSGL/blob/fix-api/wiki_media/Tutorial11_axes.png" style="background-blend-mode: normal;">
 
