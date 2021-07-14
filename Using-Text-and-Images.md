@@ -4,7 +4,7 @@ Placing text on a Canvas is pretty straight forward. It essentially requires a f
 
 ***Linux/Mac/WSL/Cygwin users:*** Follow the steps from the previous tutorials. Name the folder "Tutorial4" and the file "text.cpp". Replace "program" in the "TARGET" line of the Makefile with "text".
 
-***All platforms:*** Follow the steps in the [[Building Programs]] page on how to compile and run the program (This is a single-file program).
+***All platforms:*** Follow the steps in the [[Building Programs]] page on how to compile and run the program (this is a single-file program).
 
 Let's start by creating a Canvas object and initializing it:
 
