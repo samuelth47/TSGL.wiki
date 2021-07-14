@@ -234,4 +234,4 @@ See [CartesianCanvas](http://calvin-cs.github.io/TSGL/html/classtsgl_1_1_cartesi
 -->
 That completes this tutorial!
 
-In the next tutorial, [[Using Keyboard && Mouse]], we take a look at how to handle keyboard and mouse events!
+In the next tutorial, [[Using Keyboard And Mouse]], we take a look at how to handle keyboard and mouse events!
