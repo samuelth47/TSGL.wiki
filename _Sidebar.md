@@ -12,7 +12,7 @@
 * [TSGL API](https://samuelth47.github.io/TSGL/)
 * [Building Programs](https://github.com/samuelth47/TSGL/wiki/Building-Programs)
 
-## Tutorial 2D
+## 2D Tutorials
 
 * [Using Background](https://github.com/samuelth47/TSGL/wiki/Using-Background)
 * [Using Canvas](https://github.com/samuelth47/TSGL/wiki/Using-Canvas)
@@ -25,7 +25,7 @@
 * [Command line arguments](https://github.com/samuelth47/TSGL/wiki/Command-line-arguments)
 * [Bring It All Together](https://github.com/samuelth47/TSGL/wiki/Bringing-It-All-Together)
 
-## Tutorial 3D
+## 3D Tutorials
 
 * [Using 3D Aspect](https://github.com/samuelth47/TSGL/wiki/3D)
 * [Using Camera](https://github.com/samuelth47/TSGL/wiki/Camera)
