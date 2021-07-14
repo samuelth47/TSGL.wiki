@@ -196,7 +196,7 @@ Recompile and run. The graph of the ```Cotangent``` function should be drawn and
 
 <img src="https://github.com/samuelth47/TSGL/blob/fix-api/wiki_media/Tutorial7_cotangent.jpg" width="400" height="400">
 
-
+<!--
 ***
 We didn't see it being drawn though...
 
@@ -231,7 +231,7 @@ If you ever want to graph a mathematical function that is not predefined, you wi
 Please note: The standard Canvas is intended for drawing shapes and animation loops; the CartesianCanvas is a specialized kind of Canvas for drawing mathematical functions.
 
 See [CartesianCanvas](http://calvin-cs.github.io/TSGL/html/classtsgl_1_1_cartesian_canvas.html) in the TSGL API for more information on the special kind of Canvas. 
-
+-->
 That completes this tutorial!
 
 In the next tutorial, [[Using Keyboard && Mouse]], we take a look at how to handle keyboard and mouse events!
