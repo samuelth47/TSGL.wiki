@@ -79,8 +79,8 @@ Recompile and run. The screen should pop up with a white background and axes dra
 <img src="https://github.com/samuelth47/TSGL/blob/fix-api/wiki_media/Tutorial7_axes.jpg" width="350" height="350">
 
 The ```drawAxes()``` method takes in these parameters:
-* The horizontal location of the y-axis line (```0.0```).
-* The vertical location of the x-axis line (```0.0```).
+* The horizontal location of the x-axis line (```0.0```).
+* The vertical location of the y-axis line (```0.0```).
 * The distance between marks on the x-axis (```1.0```).
 * The distance between marks on the y-axis (```5.0```).
 
