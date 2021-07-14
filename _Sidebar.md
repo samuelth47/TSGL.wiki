@@ -27,5 +27,5 @@
 
 ## Tutorial 3D
 
-* [3D aspect](https://github.com/samuelth47/TSGL/wiki/3D)
-* [Camera](https://github.com/samuelth47/TSGL/wiki/Camera)
+* [Using 3D Aspect](https://github.com/samuelth47/TSGL/wiki/3D)
+* [Using Camera](https://github.com/samuelth47/TSGL/wiki/Camera)
