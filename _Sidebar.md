@@ -14,7 +14,6 @@
 
 ## Tutorials
 > 2D
-
 * [Using Background](https://github.com/samuelth47/TSGL/wiki/Using-Background)
 * [Using Canvas](https://github.com/samuelth47/TSGL/wiki/Using-Canvas)
 * [Using Shapes](https://github.com/samuelth47/TSGL/wiki/Using-Shapes)
@@ -27,6 +26,5 @@
 * [Bring It All Together](https://github.com/samuelth47/TSGL/wiki/Bringing-It-All-Together)
 
 > 3D
-
 * [Using 3D Aspects](https://github.com/samuelth47/TSGL/wiki/Using-3D-Aspects)
 * [Using Camera](https://github.com/samuelth47/TSGL/wiki/Camera)
