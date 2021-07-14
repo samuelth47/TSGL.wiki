@@ -19,7 +19,7 @@
 * [Using Shapes](https://github.com/samuelth47/TSGL/wiki/Using-Shapes)
 * [Using Text and Images](https://github.com/samuelth47/TSGL/wiki/Using-Text-and-Images)
 * [Using Colors](https://github.com/samuelth47/TSGL/wiki/Using-Colors)
-* [Animation Loops](https://github.com/samuelth47/TSGL/wiki/Editing-Animation-Loops)
+* [Animation Loops](https://github.com/samuelth47/TSGL/wiki/Animation-Loops)
 * [Using Functions](https://github.com/samuelth47/TSGL/wiki/Using-Functions)
 * [Using KeyBoard And Mouse](https://github.com/samuelth47/TSGL/wiki/Using-Keyboard-And-Mouse)
 * [Command line arguments](https://github.com/samuelth47/TSGL/wiki/Command-line-arguments)
