@@ -12,7 +12,7 @@ This type of Canvas has an adjustable Cartesian coordinate system. What that mea
 
 ***Linux/Mac/WSL/Cygwin users:*** Follow the steps from the previous tutorials. See the video on multi file programs in [Building Programs](https://github.com/Calvin-CS/TSGL/wiki/Building-Programs) page. Name the folder "Tutorial7" and the file "cartesian.cpp". Replace "program" in the "TARGET" line of the Makefile with "cartesian".
 
-***All platforms:*** Follow the steps in the [[Building Programs]] page on how to compile and run the program (This is a multi-file program). 
+***All platforms:*** Follow the steps in the [[Building Programs]] page on how to compile and run the program (this is a multi-file program). 
 
 Let's start with a simple example:
 
