@@ -28,4 +28,4 @@
 > 3D
 * [Using 3D Aspects](https://github.com/samuelth47/TSGL/wiki/Using-3D-Aspects)
 * [Using 3D Shapes](https://github.com/samuelth47/TSGL/wiki/Using-3D-Shapes)
-* [Using Camera](https://github.com/samuelth47/TSGL/wiki/Camera)
+* [Using Camera](https://github.com/samuelth47/TSGL/wiki/Using-Camera)
