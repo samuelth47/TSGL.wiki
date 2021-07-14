@@ -24,7 +24,7 @@
 * [Using Keyboard And Mouse](https://github.com/samuelth47/TSGL/wiki/Using-Keyboard-And-Mouse)
 * [Command line arguments](https://github.com/samuelth47/TSGL/wiki/Command-line-arguments)
 * [Bring It All Together](https://github.com/samuelth47/TSGL/wiki/Bringing-It-All-Together)
-<br/>
-       ---  
+______________________________________________________________________________________
+
 * [Using 3D Aspects](https://github.com/samuelth47/TSGL/wiki/Using-3D-Aspects)
 * [Using Camera](https://github.com/samuelth47/TSGL/wiki/Camera)
