@@ -28,3 +28,4 @@
 ## Tutorial 3D
 
 * [3D aspect](https://github.com/samuelth47/TSGL/wiki/3D)
+* [Camera](https://github.com/samuelth47/TSGL/wiki/_new)
