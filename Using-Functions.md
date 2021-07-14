@@ -68,7 +68,7 @@ int main() {
 
     c.start();
 
-    cbg -> drawAxes(0.0,0.0,1.0,5.0);
+    cbg->drawAxes(0.0,0.0,1.0,5.0);
 
     c.wait();
 }
@@ -101,7 +101,7 @@ To draw a specific mathematical function, we must define it as a subclass of the
 using namespace tsgl;
 
 class Cotangent : public Function { 
-//This is the .h file
+// This is the .h file
 };
 ~~~  
 
@@ -124,7 +124,7 @@ That's exactly what we're going to do in the ```Cotangent``` class:
 using namespace tsgl;
 
 class Cotangent : public Function {
- //This is the .h file
+ // This is the .h file
  public:
     virtual Decimal valueAt(Decimal x) const; 
 };
@@ -133,7 +133,7 @@ class Cotangent : public Function {
 ~~~{.cpp}
 #include "Cotangent.h"
 
-//This is the .cpp file
+// This is the .cpp file
 Decimal Cotangent::valueAt(Decimal x) const {
     return cos(x) / sin(x);
 }
@@ -148,8 +148,8 @@ It does not predefine the ```Cotangent``` function, which is why we had to defin
 Continuing forward, let's add a change to our cartesian.cpp file:
 
 ~~~{.cpp}
-#include "Cotangent.h" //Take out the #include <tsgl.h> directive
-                       //As well as the using namespace tsgl directive
+#include "Cotangent.h" // Take out the #include <tsgl.h> directive
+                       // As well as the using namespace tsgl directive
 
 int main() {
     CartesianCanvas c(0, 0, 500, 500, -5, -5, 5, 50, "Cartesian Example", WHITE);
@@ -157,7 +157,7 @@ int main() {
 
     c.start();
 
-    cbg -> drawAxes(0.0,0.0,1.0,5.0);
+    cbg->drawAxes(0.0,0.0,1.0,5.0);
 
     c.wait();
 }
@@ -179,13 +179,13 @@ int main() {
 
     c.start();
 
-    cbg -> drawAxes(0.0,0.0,1.0,5.0);
+    cbg->drawAxes(0.0,0.0,1.0,5.0);
 
-    Cotangent cot;   //Create an instance of the Cotangent class
+    Cotangent cot;   // Create an instance of the Cotangent class
 
     while(c.isOpen()){
         c.sleep();
-        cbg -> drawFunction(cot);   //Draw it onto the CartesianBackground
+        cbg->drawFunction(cot);   // Draw it onto the CartesianBackground
     }
 
     c.wait();
@@ -196,10 +196,9 @@ Recompile and run. The graph of the ```Cotangent``` function should be drawn and
 
 <img src="https://github.com/samuelth47/TSGL/blob/fix-api/wiki_media/Tutorial7_cotangent.jpg" width="400" height="400">
 
+
+***
 We didn't see it being drawn though...
-
-
-*** 
 
 That's because we omitted a second parameter, which is the length of time that we should have the main thread sleep for so that it can be in sync with the Canvas.
 
