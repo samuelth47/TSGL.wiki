@@ -27,4 +27,4 @@
 
 ## Tutorial 3D
 
-* [3D](https://github.com/samuelth47/TSGL/wiki/3D)
+* [3D aspect](https://github.com/samuelth47/TSGL/wiki/3D)
