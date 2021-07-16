@@ -1,4 +1,4 @@
-Let's look into an exciting part of 3D TSGL, the Camera. Yep, you heard that right. The 3D has a camera that you can move and configure.
+Let's look into an exciting part of 3D TSGL, the Camera. Yep, you heard that right. The 3D aspect has a camera that you can move and configure.
 
 We will use the same cube we built in the previous tutorial (3D aspects) for this example. Previously, we saw how to move the cube in 3D space. Now we are going to move the camera or your screen while the cube is still. You can look into [[Camera]] in the API to get more understanding.
 
@@ -38,7 +38,7 @@ int main() {
 
     while(c.isOpen()) {
         c.sleep();
-        ca->moveRight(0.5);
+        cam->moveRight(0.5);
     }
     c.wait();
 }
@@ -51,53 +51,59 @@ The above code creates the animation loop and moves the camera to right. You sho
 The Camera class has various functions such as moving, setting position, and changing the yaw and pitch.
 
 Now let us change the yaw and pitch, meaning let's rotate the camera(our screen). To see and visualize the rotation easier, we have
-added a roll to the cube. Meaning you will see the top of the cube.
+added a `roll` to the cube. Meaning you will see the front and top view of the cube. Additionally, We have changed the size of the canvas and added optional parameters to slow the animation.
 
 ~~~{.cpp}
 #include <tsgl.h>
 using namespace tsgl;
 
 int main() {
-    Canvas c(0, 0, 600, 400, "Camera!", GRAY);
+    Canvas c(0, 0, 500, 500, "Camera!", GRAY, nullptr, FRAME * 2);
     Camera *cam = c.getCamera();
 
     c.start();
 
-    Cube cb(0, 0, 0, 150, 0, 0, 20, BLACK);
+    Cube cb(0, 0, 0, 50, 0, 0, 20, BLACK);
     c.add(&cb);
 
-    while(c.isOpen()) {
-        c.sleep();
-        for (unsigned d = 1; d <= 50; d++) {
-		c.sleep();
-		cam->changeYawBy(1);
-	}
-	for (unsigned d = 1; d <= 100; d++) {
-		c.sleep();
-		cam->changeYawBy(-1);
-	}
-	for (unsigned d = 1; d <= 50; d++) {
-		c.sleep();
-		cam->changeYawBy(1);
-	}
-	for (unsigned d = 1; d <= 50; d++) {
-		c.sleep();
-		cam->changePitchBy(1);
-	}
+    cam->setPositionZ(120);
+
+    for (unsigned d = 1; d <= 30; d++) {  // move the camera to the left
+	c.sleep();
+	cam->changeYawBy(1);
     }
+    for (unsigned d = 1; d <= 60; d++) {  // move the camera to the right
+	c.sleep();
+	cam->changeYawBy(-1);
+    }
+    for (unsigned d = 1; d <= 30; d++) { // return the camera back to the center
+	c.sleep();
+	cam->changeYawBy(1);
+    }
+    for (unsigned d = 1; d <= 30; d++) { // move the camera down
+	c.sleep();
+	cam->changePitchBy(1);
+    }
+    for (unsigned d = 1; d <= 60; d++) { // move the camera up
+	c.sleep();
+	cam->changePitchBy(-1);
+    }
+    for (unsigned d = 1; d <= 30; d++) { // return the camera to the center
+	c.sleep();
+	cam->changePitchBy(1);
+    }
+	
     c.wait();
 }
 ~~~
 
 The result will look like this:
 
+<img src="https://github.com/samuelth47/TSGL/blob/fix-api/wiki_media/Tutorial13_rotation.gif" width="400" height="400">
 
+You can utilize the movement and rotation of the camera to show various perspectives besides moving the shapes.
 
-The above code is doing the following: 
-After creating a canvas, camera, and cube, it creates a loop for the animation. In the loop, the first for loop changes the yaw for the camera to turn to the right and the next one turns it to the left. Then we change the pitch and turn it back as well. This turns the camera up and then down. This is a simple example of turning the camera but not
-
-
-Almost all the classes and functions in TSGL are inclusive of yaw, pitch and roll giving you the opportunity of making 3D visualizations. Now that you are done with the tutorials, you can create you own visualizations. You can use the [[TSGL API]] and [[TSGL Wiki]] as a guide. 
+Almost all the classes and functions in TSGL are inclusive of yaw, pitch, and roll giving you the opportunity of making 3D visualizations. Now that you are done with the tutorials, you can create your own visualizations. You can use the [[TSGL API]] and [[TSGL Wiki]] as a guide. 
 
 
 
