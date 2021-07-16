@@ -21,7 +21,7 @@ int main() {
 }
 ~~~
 
-Since we want to see the camera move, we want animation and so we will add a loop:
+Since we want to see the camera move, we want animation and so we will add a for loop:
 
 ~~~{.cpp}
 #include <tsgl.h>
@@ -36,17 +36,27 @@ int main() {
     Cube cb(0, 0, 0, 150, 0, 0, 0, BLACK);
     c.add(&cb);
 
-    while(c.isOpen()) {
+    for (unsigned d = 1; d <= 150; d++) {  // move camera to the right
         c.sleep();
-        cam->moveRight(0.5);
+        cam->moveRight(1);
+    }
+    for (unsigned d = 1; d <= 300; d++) {  // move camera to the left
+        c.sleep();
+        cam->moveLeft(1);
+    }
+    for (unsigned d = 1; d <= 150; d++) {  // return camera to the center(by moving right)
+        c.sleep();
+        cam->moveRight(1);
     }
     c.wait();
 }
 ~~~
 
-The above code creates the animation loop and moves the camera to right. You should see something like this:
+The above code creates the animation loop and moves the camera to left then right then to the center. You should see something like this:
 
-<img src="https://github.com/samuelth47/TSGL/blob/fix-api/wiki_media/Tutorial13_right.gif" width="400" height="250">
+<img src="https://github.com/samuelth47/TSGL/blob/fix-api/wiki_media/Tutorial13_move.gif" width="400" height="400">  
+
+**Note**: The cube is NOT moving, it is only the camera(your screen) moving left and right!
 
 The Camera class has various functions such as moving, setting position, and changing the yaw and pitch.
 
@@ -97,11 +107,14 @@ int main() {
 }
 ~~~
 
+**Note**: The cube is NOT moving, it is only the camera(your screen) rotating on its axis!
+
 The result will look like this:
 
 <img src="https://github.com/samuelth47/TSGL/blob/fix-api/wiki_media/Tutorial13_rotation.gif" width="400" height="400">
 
-You can utilize the movement and rotation of the camera to show various perspectives besides moving the shapes.
+
+You can utilize the movement and rotation of the camera to show various perspectives of your visualizations besides moving the shapes.  
 
 Almost all the classes and functions in TSGL are inclusive of yaw, pitch, and roll giving you the opportunity of making 3D visualizations. Now that you are done with the tutorials, you can create your own visualizations. You can use the [[TSGL API]] and [[TSGL Wiki]] as a guide. 
 
