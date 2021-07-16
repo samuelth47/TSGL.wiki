@@ -97,4 +97,7 @@ The above code is doing the following:
 After creating a canvas, camera, and cube, it creates a loop for the animation. In the loop, the first for loop changes the yaw for the camera to turn to the right and the next one turns it to the left. Then we change the pitch and turn it back as well. This turns the camera up and then down. This is a simple example of turning the camera but not
 
 
+Almost all the classes and functions in TSGL are inclusive of yaw, pitch and roll giving you the opportunity of making 3D visualizations. Now that you are done with the tutorials, you can create you own visualizations. You can use the [[TSGL API]] and [[TSGL Wiki]] as a guide. 
+
+
 
