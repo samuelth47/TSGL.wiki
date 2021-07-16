@@ -46,7 +46,7 @@ int main() {
 
 The above code creates the animation loop and moves the camera to right. You should see something like this:
 
-<img src="https://github.com/samuelth47/TSGL/blob/fix-api/wiki_media/Tutorial12_right.gif" width="400" height="250">
+<img src="https://github.com/samuelth47/TSGL/blob/fix-api/wiki_media/Tutorial13_right.gif" width="400" height="250">
 
 The Camera class has various functions such as moving, setting position, and changing the yaw and pitch.
 
