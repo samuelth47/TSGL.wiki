@@ -50,7 +50,8 @@ The above code creates the animation loop and moves the camera to right. You sho
 
 The Camera class has various functions such as moving, setting position, and changing the yaw and pitch.
 
-Now let us change the yaw and pitch, meaning let's rotate the camera(our screen)
+Now let us change the yaw and pitch, meaning let's rotate the camera(our screen). To see and visualize the rotation easier, we have
+added a roll to the cube. Meaning you will see the top of the cube.
 
 ~~~{.cpp}
 #include <tsgl.h>
@@ -62,16 +63,38 @@ int main() {
 
     c.start();
 
-    Cube cb(0, 0, 0, 150, 0, 0, 0, BLACK);
+    Cube cb(0, 0, 0, 150, 0, 0, 20, BLACK);
     c.add(&cb);
 
     while(c.isOpen()) {
         c.sleep();
-        ca->moveRight(0.5);
+        for (unsigned d = 1; d <= 50; d++) {
+		c.sleep();
+		cam->changeYawBy(1);
+	}
+	for (unsigned d = 1; d <= 100; d++) {
+		c.sleep();
+		cam->changeYawBy(-1);
+	}
+	for (unsigned d = 1; d <= 50; d++) {
+		c.sleep();
+		cam->changeYawBy(1);
+	}
+	for (unsigned d = 1; d <= 50; d++) {
+		c.sleep();
+		cam->changePitchBy(1);
+	}
     }
     c.wait();
 }
 ~~~
+
+The result will look like this:
+
+
+
+The above code is doing the following: 
+After creating a canvas, camera, and cube, it creates a loop for the animation. In the loop, the first for loop changes the yaw for the camera to turn to the right and the next one turns it to the left. Then we change the pitch and turn it back as well. This turns the camera up and then down. This is a simple example of turning the camera but not
 
 
 
