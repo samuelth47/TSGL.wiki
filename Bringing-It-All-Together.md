@@ -300,3 +300,5 @@ In sum, OpenMP makes it easy to add multithreading to speed up a sequential prog
 That concludes this tutorial!
 
 We hope that these tutorial pages help you get started with TSGL, and that you make some amazing creations with this library!
+
+Visit the tutorial [[Using 3D Aspects]] for more about TSGL's 3D capabilities!!!
