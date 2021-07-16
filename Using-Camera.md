@@ -50,7 +50,28 @@ The above code creates the animation loop and moves the camera to right. You sho
 
 The Camera class has various functions such as moving, setting position, and changing the yaw and pitch.
 
-Now let us change the yaw and pitch, meaning 
+Now let us change the yaw and pitch, meaning let's rotate the camera(our screen)
+
+~~~{.cpp}
+#include <tsgl.h>
+using namespace tsgl;
+
+int main() {
+    Canvas c(0, 0, 600, 400, "Camera!", GRAY);
+    Camera *cam = c.getCamera();
+
+    c.start();
+
+    Cube cb(0, 0, 0, 150, 0, 0, 0, BLACK);
+    c.add(&cb);
+
+    while(c.isOpen()) {
+        c.sleep();
+        ca->moveRight(0.5);
+    }
+    c.wait();
+}
+~~~
 
 
 
