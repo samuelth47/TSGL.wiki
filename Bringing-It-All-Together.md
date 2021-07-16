@@ -301,4 +301,4 @@ That concludes this tutorial!
 
 We hope that these tutorial pages help you get started with TSGL, and that you make some amazing creations with this library!
 
-Visit the tutorial [[Using 3D Aspects]] for more about TSGL's 3D capabilities!!!
+Visit the tutorial [[Using 3D Aspects]] to learn about TSGL's 3D capabilities!!!
