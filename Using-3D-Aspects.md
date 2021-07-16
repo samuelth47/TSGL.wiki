@@ -91,4 +91,6 @@ You should get an image like this:
 
 <img src="https://github.com/samuelth47/TSGL/blob/fix-api/wiki_media/Tutorial11_3D_roll.jpg" width="300" height="300" >
 
-Almost all the classes and functions in TSGL are inclusive of yaw, pitch and roll giving you the opportunity of making 3D visualizations. Now that you are done with the tutorials, you can create you own visualizations. You can use the [[TSGL API]] and [[TSGL Wiki]] as a guide. 
+That concludes this tutorial!
+
+The next tutorial is [[Using 3D Shapes]]!
