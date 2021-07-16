@@ -94,7 +94,7 @@ int main() {
 
 <img src="https://github.com/samuelth47/TSGL/blob/fix-api/wiki_media/Tutorial12_Animation2.gif" width=500 height=500/>
 
-Now you can see some more of TSGL's 3D shapes! Along with this each shape is rotating at a different speed based off of its index in the vector that they have been added to. Putting different shapes that you have created in a vector is a way that you can manage them among others. Finally, in this tutorial we will add Threads so that each one of your shapes is managed by a separate Thread.
+Now you can see some more of TSGL's 3D shapes! Along with this each shape is rotating at a different speed based off of its index in the vector that they have been added to. Putting different shapes that you have created in a vector is one way that you can manage them among others. Finally, in this tutorial we will add Threads so that each one of your shapes is managed by a separate Thread.
 
 ~~~{.cpp}
 #include <tsgl.h>
