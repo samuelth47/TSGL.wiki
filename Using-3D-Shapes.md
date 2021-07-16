@@ -4,20 +4,37 @@ Now that you have learned about TSGL's 3D aspects, let us put them to good use!
 
 ***All platforms:*** Follow the steps in the [[Building Programs]] page on how to compile and run the program (this is a single-file program).
 
-Let us again draw a Cube on a Canvas!
+Let us again draw a Cube on a Canvas using an outside function!
 
 ~~~{.cpp}
 #include <tsgl.h>
 using namespace tsgl;
 
-int main() {
-    Canvas c(0, 0, 500, 500, "Hello World!", GRAY);
+void Shapes3D(Canvas& c) {
+  Cube *cube = new Cube(0, 0, 0, 100, 0, 0, 0, BLUE);
+  cube->setRotationPoint(0,0,50);
+  c.add(cb);
 
-    c.start();
+  while (c.isOpen()) {
+    c.sleep();
+    cube->changeYawBy(1);
+    cube->changePitchBy(1);
+  }
 
-    Cube cb(0, 0, 0, 100, 0, 0, 0, BLUE);
-    c.add(&cb);
-
-    c.wait();
+  delete cube;
 }
+
+int main() {
+  Canvas c(0, 0, 700, 700, "Hello World!", GRAY, nullptr, FRAME);
+
+  c.run(Shapes3D);
+}
+~~~
+
+<img src="https://github.com/samuelth47/TSGL/blob/fix-api/wiki_media/Tutorial12_Animation1.gif" width=500 height=500/>
+
+This creates a really cool animation, but next we will add more 3D Shapes and put them in a vector. From there we can animate every shape a little differently using its index in that vector.
+
+~~~{.cpp}
+
 ~~~
