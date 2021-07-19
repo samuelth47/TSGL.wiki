@@ -88,10 +88,17 @@ int main() {
 
     c.start();
 
-    Cube cb(0, 0, 0, 50, 0, 0, 20, BLACK);
-    c.add(&cb);
+    // main cube
+    Cube cube(0, 0, 0, 50, 0, 20, 20, BLACK);
+    c.add(&cube);
 
-    cam->setPositionZ(120);
+    // reference cube
+    Cube refCube(0, 0, 0, 250, 0, 0, 20, RED);
+    refCube.setIsFilled(false);
+    refCube.setOutlineColor(RED);
+    c.add(&refCube);
+
+    cam->setPositionZ(150);
 
     for (unsigned d = 1; d <= 30; d++) {  // move the camera to the left
 	c.sleep();
@@ -126,7 +133,7 @@ int main() {
 
 The result will look like this:
 
-<img src="https://github.com/samuelth47/TSGL/blob/fix-api/wiki_media/Tutorial13_rotation.gif" width="400" height="400">
+<img src="https://github.com/samuelth47/TSGL/blob/fix-api/wiki_media/Tutorial13_rotate.gif" width="400" height="400">
 
 
 You can utilize the movement and rotation of the camera to show various perspectives of your visualizations besides moving the shapes.  
