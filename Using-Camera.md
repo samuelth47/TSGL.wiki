@@ -24,6 +24,8 @@ int main() {
     refCube.setOutlineColor(RED);
     c.add(&refCube);
 
+    cam->setPositionZ(150);  // move the camera into the reference cube
+
     c.wait();
 }
 ~~~
@@ -49,6 +51,8 @@ int main() {
     refCube.setIsFilled(false);
     refCube.setOutlineColor(RED);
     c.add(&refCube);
+
+    cam->setPositionZ(150);  // move the camera into the reference cube
 
     for (unsigned d = 1; d <= 90; d++) {  // move camera to the right
         c.sleep();
@@ -89,7 +93,7 @@ int main() {
     c.start();
 
     // main cube
-    Cube cube(0, 0, 0, 50, 0, 20, 20, BLACK);
+    Cube cube(0, 0, 0, 50, 0, 0, 20, BLACK);
     c.add(&cube);
 
     // reference cube
@@ -98,7 +102,7 @@ int main() {
     refCube.setOutlineColor(RED);
     c.add(&refCube);
 
-    cam->setPositionZ(150);
+    cam->setPositionZ(150);  // move the camera into the reference cube
 
     for (unsigned d = 1; d <= 30; d++) {  // move the camera to the left
 	c.sleep();
