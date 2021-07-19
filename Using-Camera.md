@@ -1,21 +1,28 @@
 Let's look into an exciting part of 3D TSGL, the Camera. Yep, you heard that right. The 3D aspect has a camera that you can move and configure.
 
-We will use the same cube we built in the previous tutorial (3D aspects) for this example. Previously, we saw how to move the cube in 3D space. Now we are going to move the camera or your screen while the cube is still. You can look into [[Camera]] in the API to get more understanding.
+We will use the same cube we built in the previous tutorial (3D aspects) for this example. Moreover, we have added a reference wire-frame cube in which our main cube and the camera are. This was to show that the main cube is not moving rather it is the camera. Previously, we saw how to move the cube in 3D space. Now we are going to move the camera or your screen while the cube is still. You can look into [[Camera]] in the API to get more understanding.
 
-Let us add the camera first:
+Let us add the camera and a reference cube:
 
 ~~~{.cpp}
 #include <tsgl.h>
 using namespace tsgl;
 
 int main() {
-    Canvas c(0, 0, 600, 400, "Camera!", GRAY);
+    Canvas c(0, 0, 500, 500, "Camera!", GRAY, nullptr, FRAME * 2);
     Camera *cam = c.getCamera();
 
     c.start();
 
-    Cube cb(0, 0, 0, 150, 0, 0, 0, BLACK);
-    c.add(&cb);
+    // main cube
+    Cube cube(0, 0, 0, 50, 0, 0, 20, BLACK);
+    c.add(&cube);
+
+    // reference cube
+    Cube refCube(0, 0, 0, 250, 0, 0, 20, RED);
+    refCube.setIsFilled(false);
+    refCube.setOutlineColor(RED);
+    c.add(&refCube);
 
     c.wait();
 }
@@ -33,21 +40,29 @@ int main() {
 
     c.start();
 
-    Cube cb(0, 0, 0, 150, 0, 0, 0, BLACK);
-    c.add(&cb);
+    // main cube
+    Cube cube(0, 0, 0, 50, 0, 0, 20, BLACK);
+    c.add(&cube);
 
-    for (unsigned d = 1; d <= 150; d++) {  // move camera to the right
+    // reference cube
+    Cube refCube(0, 0, 0, 250, 0, 0, 20, RED);
+    refCube.setIsFilled(false);
+    refCube.setOutlineColor(RED);
+    c.add(&refCube);
+
+    for (unsigned d = 1; d <= 90; d++) {  // move camera to the right
         c.sleep();
         cam->moveRight(1);
     }
-    for (unsigned d = 1; d <= 300; d++) {  // move camera to the left
+    for (unsigned d = 1; d <= 180; d++) {  // move camera to the left
         c.sleep();
         cam->moveLeft(1);
     }
-    for (unsigned d = 1; d <= 150; d++) {  // return camera to the center(by moving right)
+    for (unsigned d = 1; d <= 90; d++) {  // return camera to the center(by moving right)
         c.sleep();
         cam->moveRight(1);
     }
+
     c.wait();
 }
 ~~~
